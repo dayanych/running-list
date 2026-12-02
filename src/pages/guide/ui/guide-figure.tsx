@@ -1,5 +1,6 @@
 const screenshotSizes = {
   'week-overview': { width: 580, height: 357 },
+  'week-picker': { width: 520, height: 413 },
   'add-task': { width: 418, height: 64 },
   'choose-status': { width: 208, height: 315 },
   'next-week': { width: 285, height: 184 },

@@ -125,6 +125,15 @@ export const GuidePage = () => {
                 alt="Seven tasks on the left and daily marks for Monday through Sunday on the right"
                 caption="The marks show how each task went over the week"
               />
+              <p className="type-lead mt-4 text-ink-muted">
+                Click or tap the week title above the table to open the
+                calendar. Select any day in the week you want to view
+              </p>
+              <GuideFigure
+                name="week-picker"
+                alt="A hand cursor on the week title above the open calendar"
+                caption="The shaded row shows the selected week"
+              />
               <dl className="mt-8 space-y-6">
                 <div>
                   <dt className="type-task">See the whole week together</dt>
