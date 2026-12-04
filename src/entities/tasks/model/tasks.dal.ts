@@ -2,6 +2,7 @@ import { converterTaskDtoToTask } from '../api/mappers/task-dto-to-task.mapper';
 import { convertedTaskToTaskDto } from '../api/mappers/task-to-task-dto.mapper';
 import { TasksService } from '../api/tasks.service';
 import { getNextTaskOrder } from './lib/get-next-task-order';
+import type { TaskOrderChange } from './lib/reorder-tasks';
 import { Task } from './types/task.type';
 
 type TaskWithoutId = Omit<Task, 'id' | 'createdAt' | 'order'>;
@@ -51,6 +52,23 @@ export class TasksDal {
     const updatedTaskDto = await TasksService.updateTask(taskDto);
 
     return converterTaskDtoToTask(updatedTaskDto);
+  }
+
+  /**
+   * Saves new positions for tasks of one week
+   *
+   * @param userId - Owner of the tasks
+   * @param changes - Tasks whose order changed, with their new order
+   */
+  public static async updateTaskOrders(
+    userId: string,
+    changes: ReadonlyArray<TaskOrderChange>,
+  ): Promise<void> {
+    await Promise.all(
+      changes.map(({ id, order }) =>
+        TasksService.updateTaskOrder(id, userId, order),
+      ),
+    );
   }
 
   public static async deleteTask(

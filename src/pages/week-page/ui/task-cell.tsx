@@ -1,5 +1,5 @@
 import { KeyboardEvent, useEffect, useRef, useState } from 'react';
-import { LuEllipsis } from 'react-icons/lu';
+import { LuEllipsis, LuGripVertical } from 'react-icons/lu';
 
 import { Task } from '@/entities/tasks';
 import { cn } from '@/shared/lib';
@@ -14,6 +14,7 @@ import {
   TableCell,
 } from '@/shared/ui';
 
+import { useSortableRow } from '../lib/sortable-row-context';
 import { useTaskCell } from '../lib/use-task-cell';
 
 interface Props {
@@ -36,6 +37,14 @@ export const TaskCell = ({ task, deleteTask, isDeletingTask }: Props) => {
   const renameInputRef = useRef<HTMLInputElement>(null);
   const isTaskActionInProgress =
     isUpdatingTaskTitle || isCopyingTask || isDeletingTask;
+  const sortableRow = useSortableRow();
+  const dragHandle =
+    sortableRow &&
+    !sortableRow.isSortingDisabled &&
+    !isRenaming &&
+    !isTaskActionInProgress
+      ? sortableRow
+      : null;
 
   useEffect(() => {
     if (!isRenaming) return;
@@ -109,19 +118,46 @@ export const TaskCell = ({ task, deleteTask, isDeletingTask }: Props) => {
             isRenaming ? 'pointer-events-none opacity-0' : 'opacity-100',
           )}
         >
-          <span
+          {dragHandle && (
+            <button
+              type="button"
+              ref={dragHandle.setActivatorNodeRef}
+              {...dragHandle.attributes}
+              {...dragHandle.listeners}
+              aria-label={`Reorder ${task.title}`}
+              className={cn(
+                'absolute -left-7 top-1/2 flex h-8 w-6 -translate-y-1/2 cursor-grab touch-manipulation items-center justify-center text-ink-faint opacity-0 outline-none transition-[color,opacity] duration-200 ease-out hover:text-ink-secondary focus-visible:text-ink-secondary focus-visible:opacity-100 focus-visible:ring-1 focus-visible:ring-ring group-hover/row:opacity-100 motion-reduce:transition-none',
+                dragHandle.isDragging && 'text-ink-secondary opacity-100',
+              )}
+            >
+              <LuGripVertical
+                aria-hidden="true"
+                className="h-4 w-4"
+                strokeWidth={1.5}
+              />
+            </button>
+          )}
+          <div
+            {...dragHandle?.listeners}
             className={cn(
-              'type-task min-w-0 truncate transition-colors duration-200',
-              isUpdatingTaskTitle && 'task-title-saving',
+              'flex min-w-0 flex-1 items-center gap-3',
+              dragHandle && 'cursor-grab touch-manipulation select-none',
             )}
-            aria-busy={isUpdatingTaskTitle}
           >
-            {displayTitle}
-          </span>
-          <span
-            aria-hidden="true"
-            className="min-w-8 flex-1 border-t border-dashed border-rule-faint opacity-70 transition-[border-color,opacity] duration-200 ease-out group-hover:border-rule group-hover:opacity-100 motion-reduce:transition-none"
-          />
+            <span
+              className={cn(
+                'type-task min-w-0 truncate transition-colors duration-200',
+                isUpdatingTaskTitle && 'task-title-saving',
+              )}
+              aria-busy={isUpdatingTaskTitle}
+            >
+              {displayTitle}
+            </span>
+            <span
+              aria-hidden="true"
+              className="min-w-8 flex-1 border-t border-dashed border-rule-faint opacity-70 transition-[border-color,opacity] duration-200 ease-out group-hover:border-rule group-hover:opacity-100 motion-reduce:transition-none"
+            />
+          </div>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button

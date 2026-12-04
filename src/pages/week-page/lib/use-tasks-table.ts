@@ -143,8 +143,11 @@ export const useTasksTable = (tasks: TaskWithStates[], startWeekDate: Date) => {
   const table = useReactTable({
     columns,
     data,
+    // Rows are keyed by task, not by index, so a reordered row keeps its own
+    // cells and day marks instead of reusing another task's
+    getRowId: (row) => row.taskId,
     getCoreRowModel: getCoreRowModel(),
   });
 
-  return { columns, table };
+  return { columns, table, isTaskDeleting };
 };

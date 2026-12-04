@@ -185,6 +185,10 @@ export const GuidePage = () => {
                 becomes unavailable at {settingsConfig.maxTasksPerWeek} tasks,
                 including habits
               </p>
+              <p className="type-help mt-3 text-ink-muted">
+                To change the order, drag a task by its name or by the handle on
+                its left. Its day marks move with it
+              </p>
             </section>
 
             <section id="daily-marks" className={sectionClassName}>

@@ -15,6 +15,7 @@ export type AnalyticsEventName =
   | 'signed_up'
   | 'task_created'
   | 'task_copied'
+  | 'task_reordered'
   | 'day_marked';
 
 interface AnalyticsAccount {

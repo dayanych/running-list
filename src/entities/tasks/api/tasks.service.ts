@@ -48,6 +48,29 @@ export class TasksService {
     return data;
   }
 
+  /**
+   * Sets the position of one task within its week
+   *
+   * @param taskId - Task to move
+   * @param userId - Owner of the task
+   * @param order - New position of the task
+   */
+  public static async updateTaskOrder(
+    taskId: string,
+    userId: string,
+    order: number,
+  ): Promise<void> {
+    const { error } = await supabase
+      .from('tasks')
+      .update({ order })
+      .eq('id', taskId)
+      .eq('user_id', userId)
+      .select('id')
+      .single();
+
+    if (error) throw error;
+  }
+
   public static async deleteTask(
     taskId: string,
     userId: string,

@@ -1,3 +1,8 @@
+import { closestCenter, DndContext } from '@dnd-kit/core';
+import {
+  SortableContext,
+  verticalListSortingStrategy,
+} from '@dnd-kit/sortable';
 import { flexRender } from '@tanstack/react-table';
 import { memo, useEffect, useMemo, useState } from 'react';
 import React from 'react';
@@ -18,8 +23,9 @@ import {
   TableRow,
 } from '@/shared/ui';
 
-import { getEmptyStateMessage, useTasksTable } from '../lib';
+import { getEmptyStateMessage, useTaskReorder, useTasksTable } from '../lib';
 import type { WeekTransitionDirection } from '../lib/use-week-page';
+import { SortableTaskRow } from './sortable-task-row';
 
 export interface TaskWithStates extends Task {
   states: State[];
@@ -47,7 +53,25 @@ const TasksTable = ({
   retrying,
   onRetry,
 }: Props) => {
-  const { columns, table } = useTasksTable(data, startWeekDate);
+  const {
+    orderedTasks,
+    sensors,
+    modifiers,
+    accessibility,
+    activeTaskId,
+    handleDragStart,
+    handleDragEnd,
+    handleDragCancel,
+  } = useTaskReorder(data);
+  const { columns, table, isTaskDeleting } = useTasksTable(
+    orderedTasks,
+    startWeekDate,
+  );
+  const taskIds = useMemo(
+    () => orderedTasks.map((task) => task.id),
+    [orderedTasks],
+  );
+  const isSortingDisabled = orderedTasks.length < 2;
   const weekStartTimestamp = startWeekDate.getTime();
   const emptyStateMessage = useMemo(
     () => getEmptyStateMessage(),
@@ -88,114 +112,132 @@ const TasksTable = ({
         'relative',
         transitionDirection === 'forward' && 'week-content-enter-forward',
         transitionDirection === 'backward' && 'week-content-enter-backward',
+        activeTaskId && 'cursor-grabbing [&_*]:cursor-grabbing',
       )}
     >
-      <Table aria-busy={loading}>
-        <TableHeader className="bg-background [&_tr]:border-rule">
-          {table.getHeaderGroups().map((headerGroup) => (
-            <TableRow key={headerGroup.id}>
-              {headerGroup.headers.map((header) => {
-                const isTaskColumn = header.column.id === 'taskList';
+      <DndContext
+        sensors={sensors}
+        modifiers={modifiers}
+        accessibility={accessibility}
+        collisionDetection={closestCenter}
+        onDragStart={handleDragStart}
+        onDragEnd={handleDragEnd}
+        onDragCancel={handleDragCancel}
+      >
+        <Table
+          aria-busy={loading}
+          // The left gutter inside the scroll wrapper keeps row drag handles
+          // from being clipped; it matches the page container padding
+          containerClassName="-ml-8 w-[calc(100%+2rem)] pl-8"
+        >
+          <TableHeader className="bg-background [&_tr]:border-rule">
+            {table.getHeaderGroups().map((headerGroup) => (
+              <TableRow key={headerGroup.id}>
+                {headerGroup.headers.map((header) => {
+                  const isTaskColumn = header.column.id === 'taskList';
 
-                return (
-                  <TableHead
-                    key={header.id}
-                    className={cn(
-                      'type-eyebrow h-12 p-0 text-ink-muted',
-                      isTaskColumn && 'w-full text-left',
-                    )}
-                  >
-                    {header.isPlaceholder
-                      ? null
-                      : flexRender(
-                          header.column.columnDef.header,
-                          header.getContext(),
-                        )}
-                  </TableHead>
-                );
-              })}
-            </TableRow>
-          ))}
-        </TableHeader>
-        <TableBody className="border-none">
-          {error && (
-            <TableRow className="border-rule hover:bg-transparent">
-              <TableCell className="h-64 align-top">
-                <div
-                  role="alert"
-                  className="flex max-w-md flex-col items-start gap-2 pt-20 text-left"
-                >
-                  <EmptyTitle>Couldn&apos;t load this week</EmptyTitle>
-                  <EmptyDescription>
-                    Check your connection and try again
-                  </EmptyDescription>
-                  {onRetry && (
-                    <Button
-                      type="button"
-                      variant="outline"
-                      className="type-key mt-4 h-9 gap-2 rounded-none px-4 hover:border-primary"
-                      disabled={retrying}
-                      onClick={onRetry}
-                    >
-                      {retrying ? (
-                        <LuLoaderCircle
-                          className="h-3.5 w-3.5 animate-spin"
-                          aria-hidden="true"
-                        />
-                      ) : (
-                        <LuRotateCw
-                          className="h-3.5 w-3.5"
-                          aria-hidden="true"
-                        />
+                  return (
+                    <TableHead
+                      key={header.id}
+                      className={cn(
+                        'type-eyebrow h-12 p-0 text-ink-muted',
+                        isTaskColumn && 'w-full text-left',
                       )}
-                      {retrying ? 'Retrying' : 'Try again'}
-                    </Button>
-                  )}
-                </div>
-              </TableCell>
-              {table
-                .getAllLeafColumns()
-                .slice(1)
-                .map((column) => (
-                  <TableCell
-                    key={column.id}
-                    aria-hidden="true"
-                    className="h-64"
-                  />
-                ))}
-            </TableRow>
-          )}
-          {!loading && !error && table.getRowModel().rows?.length === 0 && (
-            <TableRow className="border-rule hover:bg-transparent">
-              <TableCell className="h-64 align-top">
-                <div className="flex max-w-md flex-col items-start gap-2 pt-20 text-left">
-                  <EmptyTitle>Nothing here yet</EmptyTitle>
-                  <EmptyDescription>{emptyStateMessage}</EmptyDescription>
-                </div>
-              </TableCell>
-              {table
-                .getAllLeafColumns()
-                .slice(1)
-                .map((column) => (
-                  <TableCell
-                    key={column.id}
-                    aria-hidden="true"
-                    className="h-64"
-                  />
-                ))}
-            </TableRow>
-          )}
-          {table.getRowModel().rows?.length > 0 &&
-            table.getRowModel().rows.map((row, index) => (
-              <React.Fragment key={row.id}>
-                {index === 0 && (
-                  <TableRow className="border-b-0">
-                    <TableCell colSpan={columns.length} className="h-4" />
-                  </TableRow>
-                )}
-                <TableRow
-                  data-state={row.getIsSelected() && 'selected'}
-                  className="border-b-0"
+                    >
+                      {header.isPlaceholder
+                        ? null
+                        : flexRender(
+                            header.column.columnDef.header,
+                            header.getContext(),
+                          )}
+                    </TableHead>
+                  );
+                })}
+              </TableRow>
+            ))}
+          </TableHeader>
+          <TableBody className="border-none">
+            {error && (
+              <TableRow className="border-rule hover:bg-transparent">
+                <TableCell className="h-64 align-top">
+                  <div
+                    role="alert"
+                    className="flex max-w-md flex-col items-start gap-2 pt-20 text-left"
+                  >
+                    <EmptyTitle>Couldn&apos;t load this week</EmptyTitle>
+                    <EmptyDescription>
+                      Check your connection and try again
+                    </EmptyDescription>
+                    {onRetry && (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        className="type-key mt-4 h-9 gap-2 rounded-none px-4 hover:border-primary"
+                        disabled={retrying}
+                        onClick={onRetry}
+                      >
+                        {retrying ? (
+                          <LuLoaderCircle
+                            className="h-3.5 w-3.5 animate-spin"
+                            aria-hidden="true"
+                          />
+                        ) : (
+                          <LuRotateCw
+                            className="h-3.5 w-3.5"
+                            aria-hidden="true"
+                          />
+                        )}
+                        {retrying ? 'Retrying' : 'Try again'}
+                      </Button>
+                    )}
+                  </div>
+                </TableCell>
+                {table
+                  .getAllLeafColumns()
+                  .slice(1)
+                  .map((column) => (
+                    <TableCell
+                      key={column.id}
+                      aria-hidden="true"
+                      className="h-64"
+                    />
+                  ))}
+              </TableRow>
+            )}
+            {!loading && !error && table.getRowModel().rows?.length === 0 && (
+              <TableRow className="border-rule hover:bg-transparent">
+                <TableCell className="h-64 align-top">
+                  <div className="flex max-w-md flex-col items-start gap-2 pt-20 text-left">
+                    <EmptyTitle>Nothing here yet</EmptyTitle>
+                    <EmptyDescription>{emptyStateMessage}</EmptyDescription>
+                  </div>
+                </TableCell>
+                {table
+                  .getAllLeafColumns()
+                  .slice(1)
+                  .map((column) => (
+                    <TableCell
+                      key={column.id}
+                      aria-hidden="true"
+                      className="h-64"
+                    />
+                  ))}
+              </TableRow>
+            )}
+            {table.getRowModel().rows?.length > 0 && (
+              <TableRow className="border-b-0">
+                <TableCell colSpan={columns.length} className="h-4" />
+              </TableRow>
+            )}
+            <SortableContext
+              items={taskIds}
+              strategy={verticalListSortingStrategy}
+            >
+              {table.getRowModel().rows.map((row) => (
+                <SortableTaskRow
+                  key={row.id}
+                  taskId={row.id}
+                  disabled={isSortingDisabled || isTaskDeleting(row.id)}
                 >
                   {row.getVisibleCells().map((cell) => (
                     <React.Fragment key={cell.id}>
@@ -205,11 +247,12 @@ const TasksTable = ({
                       )}
                     </React.Fragment>
                   ))}
-                </TableRow>
-              </React.Fragment>
-            ))}
-        </TableBody>
-      </Table>
+                </SortableTaskRow>
+              ))}
+            </SortableContext>
+          </TableBody>
+        </Table>
+      </DndContext>
 
       {showLoadingOverlay && (
         <div
