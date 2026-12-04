@@ -7,6 +7,7 @@ import {
   getAppWeekYear,
   getStartDateOfAppWeek,
 } from '@/shared/lib';
+import { trackEvent } from '@/shared/lib/analytics';
 import { useUser } from '@/shared/lib/hooks/use-user';
 import { useWeeksParams } from '@/shared/lib/hooks/use-weeks-params';
 import { notify } from '@/shared/ui/toaster/notify';
@@ -68,6 +69,8 @@ export const useTaskCell = () => {
       });
     },
     onSuccess: async (copiedTask) => {
+      trackEvent('task_copied');
+
       await queryClient.invalidateQueries({
         queryKey: [
           'getTasks',

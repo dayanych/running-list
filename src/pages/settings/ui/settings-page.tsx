@@ -1,6 +1,7 @@
 import { useLayoutEffect } from 'react';
-import { LuLoaderCircle, LuLogOut, LuTrash2 } from 'react-icons/lu';
+import { LuLoaderCircle, LuLogOut, LuMail, LuTrash2 } from 'react-icons/lu';
 
+import { appConfig } from '@/shared/config';
 import { usePageMeta, useUser } from '@/shared/lib';
 import { Button } from '@/shared/ui';
 
@@ -93,6 +94,34 @@ export const SettingsPage = () => {
             </Button>
           </div>
         </section>
+
+        {appConfig.supportEmail && (
+          <section
+            className={sectionClassName}
+            aria-labelledby="feedback-heading"
+          >
+            <div>
+              <h2 id="feedback-heading" className="type-section">
+                Feedback
+              </h2>
+              <p className="type-help mt-2 text-ink-muted">
+                Tell us what works and what does not
+              </p>
+            </div>
+            <div className="flex items-start">
+              <Button
+                asChild
+                variant="outline"
+                className="h-11 rounded-none px-4"
+              >
+                <a href={`mailto:${appConfig.supportEmail}`}>
+                  <LuMail aria-hidden="true" className="mr-2 size-4" />
+                  Send feedback
+                </a>
+              </Button>
+            </div>
+          </section>
+        )}
 
         <section
           className={sectionClassName}

@@ -10,4 +10,19 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
+  // Mirrors the /ingest routes in vercel.json so PostHog can be checked locally
+  server: {
+    proxy: {
+      '/ingest/static': {
+        target: 'https://eu-assets.i.posthog.com',
+        changeOrigin: true,
+        rewrite: (requestPath) => requestPath.replace(/^\/ingest/, ''),
+      },
+      '/ingest': {
+        target: 'https://eu.i.posthog.com',
+        changeOrigin: true,
+        rewrite: (requestPath) => requestPath.replace(/^\/ingest/, ''),
+      },
+    },
+  },
 });

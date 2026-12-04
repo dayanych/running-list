@@ -2,6 +2,7 @@ import { useMutation } from '@tanstack/react-query';
 import { useEffect } from 'react';
 
 import { AuthDal } from '@/entities/auth';
+import { trackEvent } from '@/shared/lib/analytics';
 
 export const useSignInPage = () => {
   const {
@@ -29,7 +30,10 @@ export const useSignInPage = () => {
   // button keeps its pending state instead of flashing back
   const isGooglePending = isPending || Boolean(isRedirecting);
 
-  const handleGoogleSignIn = () => signInWithGoogle();
+  const handleGoogleSignIn = () => {
+    trackEvent('sign_in_click', undefined, { sendInstantly: true });
+    signInWithGoogle();
+  };
 
   return { handleGoogleSignIn, isGooglePending };
 };

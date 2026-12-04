@@ -5,6 +5,7 @@ import ReactDOM from 'react-dom/client';
 
 import { UnavailablePage } from '@/pages/unavailable';
 import { appConfig } from '@/shared/config/app.config';
+import { initAnalytics } from '@/shared/lib/analytics';
 import { Loader } from '@/shared/ui/laoder';
 
 const Application = lazy(() =>
@@ -15,6 +16,8 @@ const Application = lazy(() =>
 
 if (appConfig.isDisabled) {
   document.title = 'Temporarily unavailable | Running List';
+} else {
+  initAnalytics();
 }
 
 ReactDOM.createRoot(document.getElementById('root')!).render(

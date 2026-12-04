@@ -4,6 +4,7 @@ import { StatesDal } from '@/entities/states';
 import { StateStatus } from '@/entities/states/model/constants/state-status';
 import { State } from '@/entities/states/model/types/state.type';
 import { TaskWithStates } from '@/entities/tasks/model/types/task.type';
+import { trackEvent } from '@/shared/lib/analytics';
 import { useUser } from '@/shared/lib/hooks/use-user';
 import { useWeeksParams } from '@/shared/lib/hooks/use-weeks-params';
 
@@ -72,14 +73,20 @@ export const useStateCell = (
           userId: user.id,
         });
       },
-      onSuccess: addNewState,
+      onSuccess: (newState) => {
+        addNewState(newState);
+        trackEvent('day_marked', { status: newState.status });
+      },
     });
 
   const { mutate: updateStateCell, isPending: isUpdatingState } = useMutation({
     mutationKey: ['updateStateTask'],
     mutationFn: async ({ state }: { state: State }) =>
       StatesDal.updateState(state),
-    onSuccess: updateOldData,
+    onSuccess: (updatedState) => {
+      updateOldData(updatedState);
+      trackEvent('day_marked', { status: updatedState.status });
+    },
   });
 
   const { mutate: deleteStateCell, isPending: isDeletingState } = useMutation({

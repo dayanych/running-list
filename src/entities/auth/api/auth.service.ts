@@ -1,6 +1,7 @@
 import type { User } from '@supabase/supabase-js';
 
 import { supabase } from '@/shared/config';
+import { getAuthHandoff, resolveAuthRedirectUrl } from '@/shared/lib/analytics';
 
 interface ListenAuthStateChangeParams {
   onLogin: (user: User) => void;
@@ -48,13 +49,17 @@ export class AuthService {
 
   /**
    * Sends the browser to Google; the session arrives through
-   * listenAuthStateChange after Supabase redirects back to the app
+   * listenAuthStateChange after Supabase redirects back to the app.
+   * With analytics on, the return URL carries the visit details
    */
   static signInWithGoogle = async (): Promise<void> => {
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: window.location.origin,
+        redirectTo: resolveAuthRedirectUrl(
+          window.location.origin,
+          getAuthHandoff(),
+        ),
         queryParams: { prompt: 'select_account' },
       },
     });

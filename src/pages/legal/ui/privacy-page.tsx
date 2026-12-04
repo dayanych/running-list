@@ -2,7 +2,7 @@ import { appConfig, routesPaths } from '@/shared/config';
 
 import { LegalPageLayout } from './legal-page-layout';
 
-const UPDATED_AT = 'September 28, 2026';
+const UPDATED_AT = 'December 3, 2026';
 
 const contact = appConfig.supportEmail ? (
   <a href={`mailto:${appConfig.supportEmail}`}>{appConfig.supportEmail}</a>
@@ -16,7 +16,10 @@ const sections = [
     title: 'Information we collect',
     content: (
       <>
-        <p>Running List processes only the information needed to operate.</p>
+        <p>
+          Running List processes the information needed to operate and to
+          understand how it is used.
+        </p>
         <ul>
           <li>
             <strong className="font-semibold text-foreground">
@@ -38,10 +41,11 @@ const sections = [
             <strong className="font-semibold text-foreground">
               Technical information.
             </strong>{' '}
-            Our hosting and database providers may process routine request
-            information such as IP address, browser details, and timestamps for
-            security, reliability, and troubleshooting. Your browser stores the
-            session information needed to keep you signed in.
+            Our hosting, database, and analytics providers may process routine
+            request information such as IP address, browser details, and
+            timestamps for security, reliability, troubleshooting, and the
+            product analytics described below. Your browser stores the session
+            information needed to keep you signed in.
           </li>
         </ul>
       </>
@@ -57,12 +61,68 @@ const sections = [
           <li>authenticate your account and keep it secure;</li>
           <li>save, display, and synchronize your weekly tasks and marks;</li>
           <li>respond to support and data-rights requests;</li>
+          <li>
+            understand how Running List is used and improve it, through product
+            analytics;
+          </li>
           <li>maintain, troubleshoot, and protect Running List.</li>
         </ul>
         <p>
           We do not sell or rent personal information. Running List does not use
           your tasks for advertising and does not include third-party
           advertising trackers.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 'product-analytics',
+    title: 'Product analytics',
+    content: (
+      <>
+        <p>
+          Running List uses PostHog to understand how the application is used.
+          PostHog stores this information in the European Union.
+        </p>
+        <ul>
+          <li>
+            <strong className="font-semibold text-foreground">
+              What is recorded.
+            </strong>{' '}
+            Pages you open and leave, where on a page you click and scroll, the
+            source of your visit when the link you followed named one, and these
+            actions: signing in, creating an account, adding a task, copying a
+            task to the next week, and setting a daily mark. Each record also
+            includes your browser, operating system, device type, screen size,
+            and an approximate location derived from your IP address.
+          </li>
+          <li>
+            <strong className="font-semibold text-foreground">
+              Session recordings.
+            </strong>{' '}
+            Recordings show clicks and the page layout. All text on the page and
+            everything you type are hidden before a recording leaves your
+            browser.
+          </li>
+          <li>
+            <strong className="font-semibold text-foreground">
+              What is linked to you.
+            </strong>{' '}
+            After you sign in, these records are linked to your account
+            identifier. Task titles, your name, and your email address are never
+            sent to PostHog.
+          </li>
+          <li>
+            <strong className="font-semibold text-foreground">
+              No cookies.
+            </strong>{' '}
+            Analytics uses no cookies or other browser storage, so there is
+            nothing to accept or decline.
+          </li>
+        </ul>
+        <p>
+          Analytics records are kept for up to one year. To have yours deleted
+          sooner, email {contact}.
         </p>
       </>
     ),
@@ -88,6 +148,10 @@ const sections = [
           <li>
             <a href="https://vercel.com/legal/privacy-notice">Vercel</a>{' '}
             provides application hosting and delivery.
+          </li>
+          <li>
+            <a href="https://posthog.com/privacy">PostHog</a> provides product
+            analytics, with data stored in the European Union.
           </li>
         </ul>
         <p>
@@ -128,9 +192,9 @@ const sections = [
       <>
         <p>
           We use access controls and the security features provided by Google,
-          Supabase, and Vercel to protect information. No online service can
-          guarantee absolute security, so please contact us if you believe your
-          account has been compromised.
+          Supabase, Vercel, and PostHog to protect information. No online
+          service can guarantee absolute security, so please contact us if you
+          believe your account has been compromised.
         </p>
         <p>
           These providers may process information in countries other than the

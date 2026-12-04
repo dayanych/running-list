@@ -6,6 +6,7 @@ interface ImportMetaEnv {
   readonly VITE_APP_EMAIL?: string;
   readonly VITE_APP_URL?: string;
   readonly VITE_APP_DISABLED?: string;
+  readonly VITE_POSTHOG_KEY?: string;
 }
 
 interface ImportMeta {

@@ -20,6 +20,11 @@ VITE_APP_URL=https://runninglist.app
 The support email is shown in the application footer and on the public privacy
 and terms pages. Set the same variables in the production deployment.
 
+Product analytics uses PostHog (EU region). Set `VITE_POSTHOG_KEY` to the
+public project key in the production deployment only. PostHog starts only when
+the page host matches `VITE_APP_URL`, stores nothing in the browser, and sends
+its requests through the `/ingest` proxy routes in `vercel.json`.
+
 Run `supabase/migrations/20260925000000_create_running_list_schema.sql` in
 the Supabase SQL Editor. The migration creates the application tables, profile
 trigger, indexes, and Row Level Security policies.

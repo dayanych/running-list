@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { FormEvent, useState } from 'react';
 
 import { TasksDal } from '@/entities/tasks';
+import { trackEvent } from '@/shared/lib/analytics';
 import { useUser } from '@/shared/lib/hooks/use-user';
 import { useWeeksParams } from '@/shared/lib/hooks/use-weeks-params';
 
@@ -32,6 +33,7 @@ export const useCreateTaskInput = (isTaskLimitReached: boolean) => {
       });
     },
     onSuccess: async () => {
+      trackEvent('task_created');
       await queryClient.invalidateQueries({
         queryKey: ['getTasks', user?.id, year, week],
       });

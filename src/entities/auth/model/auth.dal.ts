@@ -2,6 +2,7 @@ import { UnknownAction } from '@reduxjs/toolkit';
 import { Dispatch } from 'react';
 
 import { setUser, unsetUser, UsersDal } from '@/entities/user';
+import { identifyAccount, resetAnalytics } from '@/shared/lib/analytics';
 import { notify } from '@/shared/ui/toaster/notify';
 
 import { AuthService } from '../api/auth.service';
@@ -11,6 +12,7 @@ export class AuthDal {
   public static async logout(): Promise<void> {
     try {
       await AuthService.logout();
+      resetAnalytics();
     } catch {
       notify.error('Could not log out. Try again later');
     }
@@ -23,6 +25,7 @@ export class AuthDal {
         deleteAccount: AuthService.deleteAccount,
         clearLocalSession: AuthService.clearLocalSession,
       });
+      resetAnalytics();
       return true;
     } catch {
       notify.error('Could not delete your account. Try again later');
@@ -63,6 +66,12 @@ export class AuthDal {
 
     const unsubscribe = AuthService.listenAuthStateChange({
       onLogin: (supabaseUser) => {
+        identifyAccount({
+          id: supabaseUser.id,
+          createdAt: supabaseUser.created_at,
+          lastSignInAt: supabaseUser.last_sign_in_at,
+        });
+
         const revision = ++authRevision;
         onLoad(true);
         window.clearTimeout(profileLoadTimer);
