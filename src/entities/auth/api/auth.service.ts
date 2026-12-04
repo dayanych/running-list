@@ -3,6 +3,8 @@ import type { User } from '@supabase/supabase-js';
 import { supabase } from '@/shared/config';
 import { getAuthHandoff, resolveAuthRedirectUrl } from '@/shared/lib/analytics';
 
+import { resolveAuthChange } from './lib/resolve-auth-change';
+
 interface ListenAuthStateChangeParams {
   onLogin: (user: User) => void;
   onLogout: () => void;
@@ -33,13 +35,18 @@ export class AuthService {
    * @returns Function that removes the subscription
    */
   static listenAuthStateChange(params: ListenAuthStateChangeParams) {
-    const { data } = supabase.auth.onAuthStateChange((event, session) => {
-      // A refreshed token belongs to the same user, so there is nothing to reload
-      if (event === 'TOKEN_REFRESHED') return;
+    let currentUserId: string | null = null;
 
-      if (session) {
-        params.onLogin(session.user);
-      } else {
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      const change = resolveAuthChange(currentUserId, event, session);
+
+      if (change.type === 'login') {
+        currentUserId = change.user.id;
+        params.onLogin(change.user);
+      }
+
+      if (change.type === 'logout') {
+        currentUserId = null;
         params.onLogout();
       }
     });
