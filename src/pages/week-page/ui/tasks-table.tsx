@@ -197,11 +197,14 @@ const TasksTable = ({
                   data-state={row.getIsSelected() && 'selected'}
                   className="border-b-0"
                 >
-                  {row
-                    .getVisibleCells()
-                    .map((cell) =>
-                      flexRender(cell.column.columnDef.cell, cell.getContext()),
-                    )}
+                  {row.getVisibleCells().map((cell) => (
+                    <React.Fragment key={cell.id}>
+                      {flexRender(
+                        cell.column.columnDef.cell,
+                        cell.getContext(),
+                      )}
+                    </React.Fragment>
+                  ))}
                 </TableRow>
               </React.Fragment>
             ))}
