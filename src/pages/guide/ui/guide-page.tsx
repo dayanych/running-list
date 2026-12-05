@@ -125,15 +125,6 @@ export const GuidePage = () => {
                 alt="Seven tasks on the left and daily marks for Monday through Sunday on the right"
                 caption="The marks show how each task went over the week"
               />
-              <p className="type-lead mt-4 text-ink-muted">
-                Click or tap the week title above the table to open the
-                calendar. Select any day in the week you want to view
-              </p>
-              <GuideFigure
-                name="week-picker"
-                alt="A hand cursor on the week title above the open calendar"
-                caption="The shaded row shows the selected week"
-              />
               <dl className="mt-8 space-y-6">
                 <div>
                   <dt className="type-task">See the whole week together</dt>
@@ -256,6 +247,16 @@ export const GuidePage = () => {
                 marks stay in the week you copied from. Copying is a separate
                 action from choosing Delayed in a day cell
               </p>
+              <p className="type-lead mt-8 text-ink-muted">
+                To jump to any other week, click or tap the week title above the
+                table to open the calendar. Select any day in the week you want
+                to view
+              </p>
+              <GuideFigure
+                name="week-picker"
+                alt="A hand cursor on the week title above the open calendar"
+                caption="The shaded row shows the selected week"
+              />
             </section>
 
             <section id="habits" className={sectionClassName}>
@@ -313,6 +314,16 @@ export const GuidePage = () => {
                     Open the three-dot menu beside its name and choose Rename.
                     Enter the new name, then press Enter or click outside the
                     field to save. Press Escape to cancel your edit
+                  </p>
+                </details>
+                <details className="py-4">
+                  <summary className="type-task cursor-pointer py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4">
+                    How do I change the order of tasks?
+                  </summary>
+                  <p className="type-help pb-2 pt-3 text-ink-muted">
+                    Drag a task up or down by its name or by the handle that
+                    appears on its left. On a phone, press and hold the name
+                    first, then drag. The task&apos;s daily marks move with it
                   </p>
                 </details>
                 <details className="py-4">
