@@ -1,4 +1,5 @@
 import { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
 import { Logo } from '@/shared/ui/logo';
@@ -9,6 +10,8 @@ interface Props {
 
 /** Renders the shared brand and navigation layout for application pages */
 export const PageHeader = ({ children }: Props) => {
+  const { t } = useTranslation();
+
   return (
     <header className="border-b border-rule bg-background">
       <div className="container flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4">
@@ -19,7 +22,10 @@ export const PageHeader = ({ children }: Props) => {
           <Logo />
           Running List
         </Link>
-        <nav aria-label="Main navigation" className="flex items-center gap-4">
+        <nav
+          aria-label={t('header.mainNavigation')}
+          className="flex items-center gap-4"
+        >
           {children}
         </nav>
       </div>

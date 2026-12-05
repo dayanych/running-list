@@ -1,0 +1,277 @@
+{
+  "common": {
+    "logoAlt": "logo",
+    "openThisWeek": "Open this week",
+    "tryAgain": "Try again"
+  },
+  "loading": {
+    "default": "Loading",
+    "app": "Loading Running List",
+    "account": "Loading account",
+    "signIn": "Loading sign in",
+    "settings": "Loading settings",
+    "week": "Loading week",
+    "guide": "Loading guide",
+    "privacy": "Loading privacy policy",
+    "terms": "Loading terms of service"
+  },
+  "toast": {
+    "default": "Notice",
+    "success": "Done",
+    "error": "Error",
+    "close": "Close"
+  },
+  "errors": {
+    "tryLater": "{{message}}. Try again later",
+    "weekAddress": "This week could not be opened. The address is incomplete",
+    "logout": "Could not log out. Try again later",
+    "deleteAccount": "Could not delete your account. Try again later",
+    "loadAccount": "Could not load your account. Try reloading the page",
+    "googleSignIn": "Could not sign in with Google. Try again later"
+  },
+  "errorBoundary": {
+    "title": "Something went wrong",
+    "description": "The page hit an unexpected error. Reload it to try again",
+    "reload": "Reload page"
+  },
+  "notFound": {
+    "metaTitle": "Page not found | Running List",
+    "title": "Page not found",
+    "description": "This address doesn't lead anywhere. Check the link or go to the current week"
+  },
+  "unavailable": {
+    "metaTitle": "Temporarily unavailable | Running List",
+    "title": "Running List is temporarily unavailable",
+    "description": "We’ve paused access for a little while. Your lists are still here. Please try again later"
+  },
+  "auth": {
+    "metaTitle": "Running List | Your week in one table",
+    "metaDescription": "Plan your week in one table. Tasks in rows, days in columns, with simple marks for what happened each day",
+    "heroTitle": "Your week in one table",
+    "heroLead": "Tasks in rows, days in columns. Make a short list of what matters this week, mark what happened each day, then decide what comes next",
+    "screenshotAlt": "Running List week view with seven tasks and their daily marks",
+    "title": "Sign in or create an account",
+    "googleAccount": "Use your Google account",
+    "noPassword": "No password needed",
+    "signingIn": "Signing in...",
+    "continueWithGoogle": "Continue with Google",
+    "newToApp": "New to Running List?",
+    "readGuide": "Read the guide",
+    "legalNavigation": "Legal documents",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "troubleSigningIn": "Trouble signing in? Email"
+  },
+  "header": {
+    "mainNavigation": "Main navigation",
+    "guide": "Guide",
+    "settings": "Settings",
+    "language": "Language"
+  },
+  "footer": {
+    "contact": "Questions or feedback? Email"
+  },
+  "week": {
+    "taskCount_one": "{{count}} task",
+    "taskCount_other": "{{count}} tasks",
+    "meta": "Week {{week}} · {{year}}",
+    "today": "Today",
+    "navigation": "Week navigation",
+    "previous": "Previous week",
+    "next": "Next week",
+    "pickWeek": "Pick a week",
+    "previousMonth": "Go to previous month",
+    "nextMonth": "Go to next month",
+    "addTaskPlaceholder": "Add new task...",
+    "limit_one": "You can create up to {{count}} task per week",
+    "limit_other": "You can create up to {{count}} tasks per week",
+    "loadError": "Couldn't load this week",
+    "checkConnection": "Check your connection and try again",
+    "retrying": "Retrying",
+    "emptyTitle": "Nothing here yet",
+    "empty": {
+      "firstLine": "Write the first line of the week. One task carries across all seven days",
+      "firstTask": "Add the first task for this week. Track its progress one day at a time",
+      "oneClearTask": "Start with one clear task. Its daily status will stay visible here",
+      "createToBegin": "Create a task to begin. You can follow it across every day of the week",
+      "oneTask": "Add one task for the week. Mark each day as you make progress",
+      "setFirst": "Set the first task for this week. The seven-day view will appear here",
+      "mattersMost": "Begin with the task that matters most. Track it throughout the week",
+      "chooseOne": "Choose one task to start. Its full week will stay in view"
+    },
+    "taskDeleted": "Task deleted",
+    "taskDeletedNamed": "Deleted \"{{title}}\"",
+    "renameFailed": "Couldn't rename task. The previous title was restored",
+    "copied": "Task copied to week {{week}}",
+    "reorderFailed": "Couldn't save the new order"
+  },
+  "task": {
+    "rename": "Rename",
+    "copyToNextWeek": "Copy to next week",
+    "delete": "Delete task",
+    "renameInput": "Rename task",
+    "actions": "Actions for {{title}}",
+    "reorderHandle": "Reorder {{title}}"
+  },
+  "status": {
+    "menuLabel": "Task state",
+    "empty": "Empty",
+    "completed": "Completed",
+    "partiallyCompleted": "Partially completed",
+    "delayed": "Delayed",
+    "failed": "Failed",
+    "delete": "Delete"
+  },
+  "weekdays": {
+    "su": "su",
+    "mo": "mo",
+    "tu": "tu",
+    "we": "we",
+    "th": "th",
+    "fr": "fr",
+    "sa": "sa"
+  },
+  "reorder": {
+    "instructions": "To pick up a task, press Space. Use the arrow keys to move it, Space to drop it or Escape to cancel",
+    "pickedUp": "Picked up {{title}}. Position {{position}} of {{total}}",
+    "movedTo": "{{title}} moved to position {{position}} of {{total}}",
+    "droppedAt": "{{title}} dropped at position {{position}} of {{total}}",
+    "cancelled": "Moving {{title}} was cancelled. It stays at position {{position}} of {{total}}"
+  },
+  "settings": {
+    "metaTitle": "Settings | Running List",
+    "title": "Settings",
+    "lead": "Review your account, end your session, or permanently remove your Running List data",
+    "account": {
+      "title": "Account",
+      "description": "Information provided by Google when you signed in",
+      "name": "Name",
+      "email": "Email",
+      "notProvided": "Not provided"
+    },
+    "language": {
+      "title": "Language",
+      "description": "Choose the interface language. The choice is saved on this device"
+    },
+    "session": {
+      "title": "Session",
+      "description": "Sign out of your Running List account",
+      "logout": "Log out",
+      "loggingOut": "Logging out…"
+    },
+    "feedback": {
+      "title": "Feedback",
+      "description": "Tell us what works and what does not",
+      "send": "Send feedback"
+    },
+    "deletion": {
+      "title": "Delete account",
+      "description": "Permanently remove your account and everything you saved",
+      "warning": "Your tasks, daily marks, and account information will be deleted. This cannot be undone",
+      "button": "Delete account",
+      "confirmTitle": "Delete your account permanently?",
+      "confirmDescription": "There is no recovery period. Once deleted, your weekly tasks and progress history cannot be restored",
+      "confirm": "Permanently delete account",
+      "deleting": "Deleting account…",
+      "keep": "Keep account",
+      "deletingStatus": "Deleting your account"
+    }
+  },
+  "guide": {
+    "metaTitle": "How to use Running List",
+    "metaDescription": "Learn how to plan a week in Running List, mark daily progress, track a habit, and decide what comes next",
+    "skipLink": "Skip to guide",
+    "planMyWeek": "Plan my week",
+    "title": "Your first week with Running List",
+    "lead": "Make a short list of what matters this week. See your tasks and their daily progress in one table, then decide what comes next",
+    "sectionsNavigation": "Guide sections",
+    "inThisGuide": "In this guide",
+    "sections": {
+      "overview": "Your week at a glance",
+      "firstTask": "Add your first tasks",
+      "dailyMarks": "Understand the marks",
+      "nextWeek": "Plan the next week",
+      "habits": "Track a habit",
+      "account": "Manage your account",
+      "quickReference": "Quick reference"
+    },
+    "overview": {
+      "title": "Your week at a glance",
+      "lead": "Each row is a task. The seven columns are the days of the week. A mark at their intersection tells you what happened with that task on that day",
+      "figureAlt": "Seven tasks on the left and daily marks for Monday through Sunday on the right",
+      "figureCaption": "The marks show how each task went over the week",
+      "wholeWeekTitle": "See the whole week together",
+      "wholeWeekText": "Keep your weekly tasks and daily results in the same view. You can look back at earlier days while planning the rest",
+      "partialTitle": "Keep partial progress visible",
+      "partialText": "A task can be partly done, finished, or delayed. Your marks tell the story across the week",
+      "carryTitle": "Carry useful tasks forward",
+      "carryText": "Copy a task to the next week without typing its name again. The original stays in this week with its marks"
+    },
+    "firstTask": {
+      "title": "Start with a few tasks",
+      "lead": "Sign in with Google. Running List opens your current week. Choose a few concrete things you want to do: prepare a presentation, book a dentist appointment, or sort out paperwork",
+      "step1": "Find <strong>Add new task...</strong> below the table",
+      "step2": "Type a task name, such as “Prepare a presentation”",
+      "step3": "Press Enter or the plus button to add it to the week",
+      "figureAlt": "The Add new task field with a plus button on the right",
+      "figureCaption": "Find the task field below the weekly table",
+      "limit": "A good starting point is three or four tasks. The add-task field becomes unavailable at {{max}} tasks, including habits",
+      "reorder": "To change the order, drag a task by its name or by the handle on its left. Its day marks move with it"
+    },
+    "dailyMarks": {
+      "title": "Give each day a mark",
+      "lead": "Click or tap the cell where your task meets the day. Choose a mark from the menu. You can open the same cell again to change it as your plans or progress change",
+      "figureAlt": "An empty day square with its status menu open underneath",
+      "figureCaption": "In this screenshot, Full done, Half done, and Delay correspond to Completed, Partially completed, and Delayed in the current menu",
+      "marks": {
+        "empty": "An unfilled square. You can use it to mark a day you plan to work on a task, then change it when you know the result",
+        "completed": "You finished what you intended to do that day. For example, the presentation is ready to send",
+        "partiallyCompleted": "You made progress but still have something left to do. For example, the outline is ready and the slides need work",
+        "delayed": "You are putting the task off until another day. This mark does not move or copy the task automatically",
+        "failed": "The task did not happen that day. You can keep the mark as a record and decide what to do next"
+      },
+      "dotNote": "A small dot means no mark has been set. Choosing Empty adds an unfilled square; choosing Delete removes the mark and returns the cell to a dot"
+    },
+    "nextWeek": {
+      "title": "Make room for next week",
+      "lead": "At the end of the week, look over your marks. Decide which tasks still matter and which ones are finished. Copy the tasks you want to continue",
+      "step1": "Open the three-dot menu beside a task name",
+      "step2": "Choose <strong>Copy to next week</strong>",
+      "step3": "Use the right arrow above the table to see the next week",
+      "figureAlt": "The task menu with Copy to next week highlighted between Rename and Delete task",
+      "figureCaption": "Choose Copy to next week in the task menu",
+      "copyNote": "The copy starts with no daily marks. Your original task and its marks stay in the week you copied from. Copying is a separate action from choosing Delayed in a day cell",
+      "pickerLead": "To jump to any other week, click or tap the week title above the table to open the calendar. Select any day in the week you want to view",
+      "pickerAlt": "A hand cursor on the week title above the open calendar",
+      "pickerCaption": "The shaded row shows the selected week"
+    },
+    "habits": {
+      "title": "Keep habits alongside your tasks",
+      "lead": "A row can also hold something you want to do regularly. Add “Read for 20 minutes” once, then mark each day you read. Use Completed when you meet your intention and Partially completed when you make some progress",
+      "daysNote": "Choose the days that make sense for you. Leave other days without a mark, and copy the row next week if you want to keep going. Habit rows count toward the same weekly task limit",
+      "figureAlt": "The Read for 20 minutes row with four completed squares, two partially completed squares, and one empty square",
+      "figureCaption": "Use the same row to record each day’s reading progress"
+    },
+    "account": {
+      "title": "Manage your account",
+      "settings": "Open Settings from the top-right corner when you want to review your account information or log out",
+      "deletion": "Settings also lets you permanently delete your account. You will see a second confirmation before anything is removed. Deleting the account erases your tasks and daily marks and cannot be undone"
+    },
+    "quickReference": {
+      "title": "A few useful details",
+      "changeWeeksQuestion": "How do I change weeks?",
+      "changeWeeksAnswer": "Use the left and right arrows above the table, or click the date range to choose a week from the calendar. Today takes you back to the current week",
+      "renameQuestion": "How do I rename a task?",
+      "renameAnswer": "Open the three-dot menu beside its name and choose Rename. Enter the new name, then press Enter or click outside the field to save. Press Escape to cancel your edit",
+      "reorderQuestion": "How do I change the order of tasks?",
+      "reorderAnswer": "Drag a task up or down by its name or by the handle that appears on its left. On a phone, press and hold the name first, then drag. The task's daily marks move with it",
+      "removeQuestion": "How do I remove a mark or a task?",
+      "removeAnswer": "To clear one day, open that cell and choose Delete. To remove the entire task and its marks, open the three-dot menu beside the task name and choose Delete task",
+      "limitQuestion": "Why can't I add another task?",
+      "limitAnswer": "When your week has {{max}} or more tasks, the add-task field is disabled. Habit rows count too. To add something else, remove a task you no longer need or choose another week"
+    },
+    "legalNavigation": "Legal information",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service"
+  }
+}

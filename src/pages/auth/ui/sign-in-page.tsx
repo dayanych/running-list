@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { LuLoaderCircle } from 'react-icons/lu';
 
 import { usePageMeta } from '@/shared/lib';
@@ -9,11 +10,11 @@ import { AuthLayout } from './auth-layout';
 
 export const SignInPage = () => {
   const { handleGoogleSignIn, isGooglePending } = useSignInPage();
+  const { t } = useTranslation();
 
   usePageMeta({
-    title: 'Running List | Your week in one table',
-    description:
-      'Plan your week in one table. Tasks in rows, days in columns, with simple marks for what happened each day',
+    title: t('auth.metaTitle'),
+    description: t('auth.metaDescription'),
   });
 
   return (
@@ -27,10 +28,10 @@ export const SignInPage = () => {
         {isGooglePending ? (
           <>
             <LuLoaderCircle className="mr-2 h-4 w-4 animate-spin" />
-            Signing in...
+            {t('auth.signingIn')}
           </>
         ) : (
-          'Continue with Google'
+          t('auth.continueWithGoogle')
         )}
       </Button>
     </AuthLayout>

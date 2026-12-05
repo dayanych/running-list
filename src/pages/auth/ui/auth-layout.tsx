@@ -1,4 +1,5 @@
 import { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/shared/lib';
 
@@ -12,19 +13,20 @@ interface Props {
   children: ReactNode;
 }
 
-const DEFAULT_DESCRIPTION = (
-  <>
-    <span className="block sm:inline">Use your Google account.</span>{' '}
-    <span className="block sm:inline">No password needed</span>
-  </>
-);
-
 export const AuthLayout = ({
-  title = 'Sign in or create an account',
-  description = DEFAULT_DESCRIPTION,
+  title,
+  description,
   contentClassName,
   children,
 }: Props) => {
+  const { t } = useTranslation();
+  const defaultDescription = (
+    <>
+      <span className="block sm:inline">{t('auth.googleAccount')}.</span>{' '}
+      <span className="block sm:inline">{t('auth.noPassword')}</span>
+    </>
+  );
+
   return (
     <main className="grid min-h-0 flex-1 grid-cols-1 content-start lg:grid-cols-[minmax(0,4fr)_minmax(0,3fr)] lg:content-stretch">
       <AuthIntro />
@@ -39,8 +41,12 @@ export const AuthLayout = ({
           <p className="type-meta mb-6 hidden text-ink-muted lg:block">
             Running List
           </p>
-          <h2 className="type-section text-balance">{title}</h2>
-          <p className="type-help mt-2 text-ink-muted">{description}</p>
+          <h2 className="type-section text-balance">
+            {title ?? t('auth.title')}
+          </h2>
+          <p className="type-help mt-2 text-ink-muted">
+            {description ?? defaultDescription}
+          </p>
           <div className="mt-8 lg:mt-10">{children}</div>
           <AuthLinks />
         </div>

@@ -1,4 +1,5 @@
 import { KeyboardEvent, useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { LuEllipsis, LuGripVertical } from 'react-icons/lu';
 
 import { Task } from '@/entities/tasks';
@@ -24,6 +25,7 @@ interface Props {
 }
 
 export const TaskCell = ({ task, deleteTask, isDeletingTask }: Props) => {
+  const { t } = useTranslation();
   const {
     updateTaskTitle,
     isUpdatingTaskTitle,
@@ -124,7 +126,7 @@ export const TaskCell = ({ task, deleteTask, isDeletingTask }: Props) => {
               ref={dragHandle.setActivatorNodeRef}
               {...dragHandle.attributes}
               {...dragHandle.listeners}
-              aria-label={`Reorder ${task.title}`}
+              aria-label={t('task.reorderHandle', { title: task.title })}
               className={cn(
                 'absolute -left-7 top-1/2 flex h-8 w-6 -translate-y-1/2 cursor-grab touch-manipulation items-center justify-center text-ink-faint opacity-0 outline-none transition-[color,opacity] duration-200 ease-out hover:text-ink-secondary focus-visible:text-ink-secondary focus-visible:opacity-100 focus-visible:ring-1 focus-visible:ring-ring group-hover/row:opacity-100 motion-reduce:transition-none',
                 dragHandle.isDragging && 'text-ink-secondary opacity-100',
@@ -166,7 +168,7 @@ export const TaskCell = ({ task, deleteTask, isDeletingTask }: Props) => {
                 size="icon"
                 disabled={isTaskActionInProgress}
                 className="pointer-events-none h-7 w-7 shrink-0 rounded-none text-ink-faint opacity-0 transition-[color,opacity] duration-200 ease-out hover:bg-transparent hover:text-ink-secondary focus-visible:pointer-events-auto focus-visible:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 data-[state=open]:pointer-events-auto data-[state=open]:opacity-100 motion-reduce:transition-none"
-                aria-label={`Actions for ${task.title}`}
+                aria-label={t('task.actions', { title: task.title })}
               >
                 <LuEllipsis
                   aria-hidden="true"
@@ -185,14 +187,14 @@ export const TaskCell = ({ task, deleteTask, isDeletingTask }: Props) => {
               }}
             >
               <DropdownMenuItem onSelect={startRenaming}>
-                Rename
+                {t('task.rename')}
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={() => copyTaskToNextWeek(task)}>
-                Copy to next week
+                {t('task.copyToNextWeek')}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem danger onSelect={() => deleteTask(task.id)}>
-                Delete task
+                {t('task.delete')}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -212,7 +214,7 @@ export const TaskCell = ({ task, deleteTask, isDeletingTask }: Props) => {
               ? 'pointer-events-auto opacity-100'
               : 'pointer-events-none opacity-0',
           )}
-          aria-label="Rename task"
+          aria-label={t('task.renameInput')}
           aria-hidden={!isRenaming}
           tabIndex={isRenaming ? 0 : -1}
         />

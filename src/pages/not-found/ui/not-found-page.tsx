@@ -1,19 +1,22 @@
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
 import { usePageMeta } from '@/shared/lib';
 import { Button, StatusScreen, statusScreenActionClassName } from '@/shared/ui';
 
 export const NotFoundPage = () => {
-  usePageMeta({ title: 'Page not found | Running List', noindex: true });
+  const { t } = useTranslation();
+
+  usePageMeta({ title: t('notFound.metaTitle'), noindex: true });
 
   return (
     <StatusScreen
       marker="missing"
-      title="Page not found"
-      description="This address doesn't lead anywhere. Check the link or go to the current week"
+      title={t('notFound.title')}
+      description={t('notFound.description')}
       actions={
         <Button asChild className={statusScreenActionClassName}>
-          <Link to="/">Open this week</Link>
+          <Link to="/">{t('common.openThisWeek')}</Link>
         </Button>
       }
     />

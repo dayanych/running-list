@@ -1,3 +1,6 @@
+/** Two-letter code of a weekday, also used as its translation key */
+export type WeekdayCode = 'su' | 'mo' | 'tu' | 'we' | 'th' | 'fr' | 'sa';
+
 /**
  * Shared date and week configuration used across the app.
  *
@@ -18,7 +21,7 @@ interface DateConfig {
    * `1` means the week containing January 1st, `4` matches ISO week numbering.
    */
   firstWeekContainsDate: 1 | 4;
-  weekDays: string[];
+  weekDays: WeekdayCode[];
   format: string;
   formatWeek: string;
   formatMonth: string;

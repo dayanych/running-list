@@ -1,5 +1,6 @@
 import { addWeeks } from 'date-fns';
 import { type DateRange } from 'react-day-picker';
+import { useTranslation } from 'react-i18next';
 import { LuChevronLeft, LuChevronRight } from 'react-icons/lu';
 
 import { cn, getEndOfAppWeek, getStartOfAppWeek } from '@/shared/lib';
@@ -19,6 +20,7 @@ export const WeekTitle = ({
   transitionDirection,
   onChange,
 }: Props) => {
+  const { t } = useTranslation();
   const { formatTitle, formatMeta } = useWeekTitle();
   const weekStartTimestamp = startWeekDate.getTime();
   const transitionClassName = cn(
@@ -55,7 +57,7 @@ export const WeekTitle = ({
       </div>
 
       <nav
-        aria-label="Week navigation"
+        aria-label={t('week.navigation')}
         className="flex shrink-0 items-center gap-3 sm:pb-0.5"
       >
         <Button
@@ -64,14 +66,14 @@ export const WeekTitle = ({
           className="type-key rounded-none px-4 text-ink-secondary"
           onClick={() => changeWeek(new Date())}
         >
-          Today
+          {t('week.today')}
         </Button>
         <Button
           type="button"
           variant="outline"
           size="icon"
           className="rounded-none text-ink-secondary"
-          aria-label="Previous week"
+          aria-label={t('week.previous')}
           onClick={() => changeWeek(addWeeks(startWeekDate, -1))}
         >
           <LuChevronLeft aria-hidden="true" className="h-5 w-5" />
@@ -81,7 +83,7 @@ export const WeekTitle = ({
           variant="outline"
           size="icon"
           className="rounded-none text-ink-secondary"
-          aria-label="Next week"
+          aria-label={t('week.next')}
           onClick={() => changeWeek(addWeeks(startWeekDate, 1))}
         >
           <LuChevronRight aria-hidden="true" className="h-5 w-5" />

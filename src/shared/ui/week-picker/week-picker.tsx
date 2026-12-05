@@ -1,8 +1,10 @@
 import { format, isWithinInterval } from 'date-fns';
 import { type Key, useEffect, useState } from 'react';
 import type { DateRange } from 'react-day-picker';
+import { useTranslation } from 'react-i18next';
 
 import { dateConfig } from '@/shared/config/date.config';
+import { useDateLocale } from '@/shared/i18n';
 import { cn, getEndOfAppWeek, getStartOfAppWeek } from '@/shared/lib';
 import { Calendar, Popover, PopoverContent, PopoverTrigger } from '@/shared/ui';
 
@@ -25,6 +27,8 @@ export function WeekPicker({
   formatTitle,
   onChange,
 }: WeekPickerProps) {
+  const { t } = useTranslation();
+  const locale = useDateLocale();
   const baseDate = initialDate ?? new Date();
   const startDate = getStartOfAppWeek(baseDate);
   const date: DateRange = {
@@ -61,7 +65,7 @@ export function WeekPicker({
       return `${format(date.from, dateConfig.formatWeek)} - ${format(date.to, dateConfig.formatWeek)}`;
     }
 
-    return 'Pick a week';
+    return t('week.pickWeek');
   };
 
   const isInHoveredWeek = (day: Date) => {
@@ -132,6 +136,11 @@ export function WeekPicker({
           modifiers={modifiers}
           modifiersStyles={modifiersStyles}
           weekStartsOn={dateConfig.weekStart}
+          locale={locale}
+          labels={{
+            labelPrevious: () => t('week.previousMonth'),
+            labelNext: () => t('week.nextMonth'),
+          }}
           className="border"
           onDayMouseEnter={(day) => setHoveredDay(day)}
           onDayMouseLeave={() => setHoveredDay(null)}

@@ -3,15 +3,32 @@ import test from 'node:test';
 
 import type { Announcements } from '@dnd-kit/core';
 
-import { createReorderAnnouncements } from './create-reorder-announcements.ts';
+import {
+  createReorderAnnouncements,
+  type ReorderMessages,
+} from './create-reorder-announcements.ts';
 
 type DragArgs = Parameters<Announcements['onDragOver']>[0];
 
-const announcements = createReorderAnnouncements([
-  { id: 'task-read', title: 'Read' },
-  { id: 'task-run', title: 'Run' },
-  { id: 'task-cook', title: 'Cook' },
-]);
+const messages: ReorderMessages = {
+  pickedUp: ({ title, position, total }) =>
+    `Picked up ${title}. Position ${position} of ${total}`,
+  movedTo: ({ title, position, total }) =>
+    `${title} moved to position ${position} of ${total}`,
+  droppedAt: ({ title, position, total }) =>
+    `${title} dropped at position ${position} of ${total}`,
+  cancelled: ({ title, position, total }) =>
+    `Moving ${title} was cancelled. It stays at position ${position} of ${total}`,
+};
+
+const announcements = createReorderAnnouncements(
+  [
+    { id: 'task-read', title: 'Read' },
+    { id: 'task-run', title: 'Run' },
+    { id: 'task-cook', title: 'Cook' },
+  ],
+  messages,
+);
 
 /**
  * Builds the drag event arguments the announcements receive
@@ -64,4 +81,20 @@ test('announces a cancelled move', () => {
 test('stays silent for an unknown task', () => {
   assert.equal(announcements.onDragStart(args('task-x', null)), undefined);
   assert.equal(announcements.onDragOver(args('task-run', null)), undefined);
+});
+
+test('builds announcements from the given messages', () => {
+  const russian = createReorderAnnouncements(
+    [{ id: 'task-run', title: 'Бег' }],
+    {
+      ...messages,
+      pickedUp: ({ title, position, total }) =>
+        `Задача «${title}» поднята. Позиция ${position} из ${total}`,
+    },
+  );
+
+  assert.equal(
+    russian.onDragStart(args('task-run', null)),
+    'Задача «Бег» поднята. Позиция 1 из 1',
+  );
 });

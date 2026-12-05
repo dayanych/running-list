@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+
 import { cn } from '@/shared/lib';
 
 interface LoaderProps {
@@ -7,10 +9,9 @@ interface LoaderProps {
 
 const LOADER_DOTS = Array.from({ length: 7 });
 
-export const Loader = ({
-  fullScreen = false,
-  label = 'Loading',
-}: LoaderProps) => {
+export const Loader = ({ fullScreen = false, label }: LoaderProps) => {
+  const { t } = useTranslation();
+
   return (
     <div
       className={cn(
@@ -34,7 +35,9 @@ export const Loader = ({
             />
           ))}
         </div>
-        <span className="type-meta text-ink-faint">{label}</span>
+        <span className="type-meta text-ink-faint">
+          {label ?? t('loading.default')}
+        </span>
       </div>
     </div>
   );

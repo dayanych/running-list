@@ -1,6 +1,7 @@
 import * as ToastPrimitives from '@radix-ui/react-toast';
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { LuX } from 'react-icons/lu';
 
 import { cn } from '@/shared/lib';
@@ -101,19 +102,23 @@ const ToastClose = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof ToastPrimitives.Close> & {
     className?: string;
   }
->(({ className, ...props }, ref) => (
-  <ToastPrimitives.Close
-    ref={ref}
-    className={cn(
-      '-mr-2 shrink-0 rounded-none p-1 text-anchor transition-colors hover:text-ink-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-      className,
-    )}
-    aria-label="Close"
-    {...props}
-  >
-    <LuX className="h-3.5 w-3.5" />
-  </ToastPrimitives.Close>
-));
+>(({ className, ...props }, ref) => {
+  const { t } = useTranslation();
+
+  return (
+    <ToastPrimitives.Close
+      ref={ref}
+      className={cn(
+        '-mr-2 shrink-0 rounded-none p-1 text-anchor transition-colors hover:text-ink-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+        className,
+      )}
+      aria-label={t('toast.close')}
+      {...props}
+    >
+      <LuX className="h-3.5 w-3.5" />
+    </ToastPrimitives.Close>
+  );
+});
 ToastClose.displayName = ToastPrimitives.Close.displayName;
 
 type ToastProps = React.ComponentPropsWithoutRef<typeof Toast>;

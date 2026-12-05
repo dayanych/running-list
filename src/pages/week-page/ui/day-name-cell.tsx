@@ -1,13 +1,16 @@
 import { isToday } from 'date-fns';
+import { useTranslation } from 'react-i18next';
 
+import type { WeekdayCode } from '@/shared/config/date.config';
 import { settingsConfig } from '@/shared/config/settings.config';
 
 interface Props {
-  day: string;
+  day: WeekdayCode;
   date: Date;
 }
 
 export const DayNameCell = ({ day, date }: Props) => {
+  const { t } = useTranslation();
   const isCurrentDay = isToday(date);
 
   return (
@@ -19,7 +22,7 @@ export const DayNameCell = ({ day, date }: Props) => {
             : 'type-weekday text-ink-muted'
         }
       >
-        {day}
+        {t(`weekdays.${day}`)}
       </span>
       {settingsConfig.showWeekDate && (
         <span
@@ -29,7 +32,7 @@ export const DayNameCell = ({ day, date }: Props) => {
               : 'text-[0.625rem] font-normal leading-[0.875rem] text-ink-faint'
           }
         >
-          {date.toLocaleDateString('en-US', { day: 'numeric' })}
+          {date.getDate()}
         </span>
       )}
     </div>

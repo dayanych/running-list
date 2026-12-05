@@ -40,6 +40,7 @@ export const LegalPageLayout = ({
   return (
     <>
       <a
+        lang="en"
         href="#legal-content"
         className="sr-only z-10 bg-background p-4 text-foreground focus:not-sr-only focus:absolute focus:left-4 focus:top-4"
       >
@@ -47,11 +48,14 @@ export const LegalPageLayout = ({
       </a>
       <PageHeader>
         <Button asChild variant="outline" className="h-11 rounded-none">
-          <Link to={`/${routesPaths.guide}`}>Read the guide</Link>
+          <Link to={`/${routesPaths.guide}`} lang="en">
+            Read the guide
+          </Link>
         </Button>
       </PageHeader>
 
       <main
+        lang="en"
         id="legal-content"
         tabIndex={-1}
         className="container pb-16 pt-12 focus:outline-none sm:pb-24 sm:pt-20"

@@ -8,3 +8,4 @@ export * from './password-input';
 export * from './status-screen';
 export * from './footer';
 export * from './page-header';
+export * from './language-menu';

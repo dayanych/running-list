@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { getCoreRowModel, useReactTable } from '@tanstack/react-table';
 import { useCallback, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { State } from '@/entities/states/model/types/state.type';
 import { TasksDal } from '@/entities/tasks';
@@ -61,6 +62,7 @@ const dayStatus: {
 
 export const useTasksTable = (tasks: TaskWithStates[], startWeekDate: Date) => {
   const queryClient = useQueryClient();
+  const { t } = useTranslation();
   const user = useUser();
   const { year, week } = useWeeksParams();
   const [deletingTaskId, setDeletingTaskId] = useState<string | null>(null);
@@ -92,8 +94,8 @@ export const useTasksTable = (tasks: TaskWithStates[], startWeekDate: Date) => {
       removeTaskFromOldData(taskId);
       notify.success(
         deletedTitle
-          ? `Deleted "${shortenTitle(deletedTitle)}"`
-          : 'Task deleted',
+          ? t('week.taskDeletedNamed', { title: shortenTitle(deletedTitle) })
+          : t('week.taskDeleted'),
       );
     },
     onSettled: () => {

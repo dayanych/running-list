@@ -1,4 +1,5 @@
 import { lazy, ReactNode, Suspense } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Navigate, RouteObject } from 'react-router-dom';
 
 import { CurrentWeekRedirectPage } from '@/pages/home';
@@ -44,8 +45,27 @@ const TermsPage = lazy(() =>
   })),
 );
 
-const withRouteLoader = (element: ReactNode, label: string) => (
-  <Suspense fallback={<Loader label={label} />}>
+type RouteLoaderLabelKey =
+  | 'loading.signIn'
+  | 'loading.settings'
+  | 'loading.week'
+  | 'loading.guide'
+  | 'loading.privacy'
+  | 'loading.terms';
+
+/**
+ * Shows the loader of a lazy route in the current interface language
+ *
+ * @param props - Translation key of the loader label
+ */
+const RouteLoader = ({ labelKey }: { labelKey: RouteLoaderLabelKey }) => {
+  const { t } = useTranslation();
+
+  return <Loader label={t(labelKey)} />;
+};
+
+const withRouteLoader = (element: ReactNode, labelKey: RouteLoaderLabelKey) => (
+  <Suspense fallback={<RouteLoader labelKey={labelKey} />}>
     <div className="route-page-enter flex min-h-0 flex-1 flex-col">
       {element}
     </div>
@@ -57,7 +77,7 @@ const publicRoutes = [
     index: true,
     element: (
       <CurrentWeekRedirectPage
-        guestElement={withRouteLoader(<SignInPage />, 'Loading sign in')}
+        guestElement={withRouteLoader(<SignInPage />, 'loading.signIn')}
       />
     ),
   },
@@ -70,7 +90,7 @@ const publicRoutes = [
 const protectedRoutes = [
   {
     path: routesPaths.settings,
-    element: withRouteLoader(<SettingsPage />, 'Loading settings'),
+    element: withRouteLoader(<SettingsPage />, 'loading.settings'),
   },
   {
     path: routesPaths.year,
@@ -78,7 +98,7 @@ const protectedRoutes = [
     children: [
       {
         path: routesPaths.week,
-        element: withRouteLoader(<WeekPage />, 'Loading week'),
+        element: withRouteLoader(<WeekPage />, 'loading.week'),
       },
     ],
   },
@@ -91,15 +111,15 @@ const routes: RouteObject[] = [
     children: [
       {
         path: routesPaths.guide,
-        element: withRouteLoader(<GuidePage />, 'Loading guide'),
+        element: withRouteLoader(<GuidePage />, 'loading.guide'),
       },
       {
         path: routesPaths.privacy,
-        element: withRouteLoader(<PrivacyPage />, 'Loading privacy policy'),
+        element: withRouteLoader(<PrivacyPage />, 'loading.privacy'),
       },
       {
         path: routesPaths.terms,
-        element: withRouteLoader(<TermsPage />, 'Loading terms of service'),
+        element: withRouteLoader(<TermsPage />, 'loading.terms'),
       },
       {
         path: routesPaths.base,

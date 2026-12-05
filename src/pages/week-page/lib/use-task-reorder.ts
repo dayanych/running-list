@@ -10,6 +10,7 @@ import {
 import { sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
   reorderTasks,
@@ -22,10 +23,7 @@ import { useUser } from '@/shared/lib/hooks/use-user';
 import { useWeeksParams } from '@/shared/lib/hooks/use-weeks-params';
 import { notify } from '@/shared/ui/toaster/notify';
 
-import {
-  createReorderAnnouncements,
-  REORDER_SCREEN_READER_INSTRUCTIONS,
-} from './create-reorder-announcements';
+import { createReorderAnnouncements } from './create-reorder-announcements';
 import {
   applyOptimisticOrder,
   type OptimisticOrderSnapshot,
@@ -57,6 +55,7 @@ interface SaveOrderVariables {
  */
 export const useTaskReorder = (tasks: TaskWithStates[]) => {
   const queryClient = useQueryClient();
+  const { t } = useTranslation();
   const user = useUser();
   const { year, week } = useWeeksParams();
   const [activeTaskId, setActiveTaskId] = useState<string | null>(null);
@@ -92,10 +91,15 @@ export const useTaskReorder = (tasks: TaskWithStates[]) => {
 
   const accessibility = useMemo(
     () => ({
-      announcements: createReorderAnnouncements(orderedTasks),
-      screenReaderInstructions: REORDER_SCREEN_READER_INSTRUCTIONS,
+      announcements: createReorderAnnouncements(orderedTasks, {
+        pickedUp: (values) => t('reorder.pickedUp', { ...values }),
+        movedTo: (values) => t('reorder.movedTo', { ...values }),
+        droppedAt: (values) => t('reorder.droppedAt', { ...values }),
+        cancelled: (values) => t('reorder.cancelled', { ...values }),
+      }),
+      screenReaderInstructions: { draggable: t('reorder.instructions') },
     }),
-    [orderedTasks],
+    [orderedTasks, t],
   );
 
   const { mutate: saveOrder } = useMutation({
@@ -111,7 +115,7 @@ export const useTaskReorder = (tasks: TaskWithStates[]) => {
       // When something else replaced the cache after the drop, the rollback
       // is skipped and the refetch below restores the saved order
       rollbackOptimisticOrder(queryClient, queryKey, snapshot);
-      notify.error("Couldn't save the new order");
+      notify.error(t('week.reorderFailed'));
       void queryClient.invalidateQueries({ queryKey });
     },
   });

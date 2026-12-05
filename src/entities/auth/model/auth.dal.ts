@@ -2,6 +2,7 @@ import { UnknownAction } from '@reduxjs/toolkit';
 import { Dispatch } from 'react';
 
 import { setUser, unsetUser, UsersDal } from '@/entities/user';
+import { i18n } from '@/shared/i18n';
 import { identifyAccount, resetAnalytics } from '@/shared/lib/analytics';
 import { notify } from '@/shared/ui/toaster/notify';
 
@@ -14,7 +15,7 @@ export class AuthDal {
       await AuthService.logout();
       resetAnalytics();
     } catch {
-      notify.error('Could not log out. Try again later');
+      notify.error(i18n.t('errors.logout'));
     }
   }
 
@@ -28,7 +29,7 @@ export class AuthDal {
       resetAnalytics();
       return true;
     } catch {
-      notify.error('Could not delete your account. Try again later');
+      notify.error(i18n.t('errors.deleteAccount'));
       return false;
     }
   }
@@ -57,7 +58,7 @@ export class AuthDal {
       } catch {
         if (revision !== authRevision) return;
 
-        notify.error('Could not load your account. Try reloading the page');
+        notify.error(i18n.t('errors.loadAccount'));
         dispatch(unsetUser());
       } finally {
         if (revision === authRevision) onLoad(false);
@@ -104,7 +105,7 @@ export class AuthDal {
       await AuthService.signInWithGoogle();
       return true;
     } catch {
-      notify.error('Could not sign in with Google. Try again later');
+      notify.error(i18n.t('errors.googleSignIn'));
       return false;
     }
   }

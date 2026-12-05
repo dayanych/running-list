@@ -1,12 +1,13 @@
 import { useParams } from 'react-router-dom';
 
+import { i18n } from '@/shared/i18n';
 import { notify } from '@/shared/ui/toaster/notify';
 
 export const useWeeksParams = () => {
   const { week, year } = useParams();
 
   if (!week || !year) {
-    notify.error('This week could not be opened. The address is incomplete');
+    notify.error(i18n.t('errors.weekAddress'));
     throw new Error('Invalid params');
   }
 

@@ -246,6 +246,15 @@ input {
   }
 }
 
+/* On narrow touch screens a compact action shows only its icon, so the
+   header actions fit next to each other */
+@media (hover: none) and (max-width: 639px) {
+  .header-action.header-action--compact .header-action-label {
+    grid-template-columns: 0fr;
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .header-action-label {
     transition: none;

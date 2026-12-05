@@ -12,6 +12,7 @@ interface PostHogGlobal {
     propertiesToSetOnce?: Record<string, string>,
   ): void;
   reset(): void;
+  register(properties: Record<string, string>): void;
   get_distinct_id?(): string | undefined;
 }
 

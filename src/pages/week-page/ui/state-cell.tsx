@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { LuTrash2 } from 'react-icons/lu';
 
 import { StateStatus } from '@/entities/states/model/constants/state-status';
@@ -76,40 +77,42 @@ export const StateCell = ({ date, state, taskId, isLoading }: Props) => {
   );
   const isDisabled = isLoading || isStateMutationPending;
 
+  const { t } = useTranslation();
+
   const statusItems = useMemo(
     () => [
       {
         status: StateStatus.Empty,
         icon: getStateIcon(StateStatus.Empty, MENU_ICON_SIZE),
-        label: 'Empty',
+        label: t('status.empty'),
         onclick: () => updateStatus(StateStatus.Empty),
       },
       {
         status: StateStatus.Completed,
         icon: getStateIcon(StateStatus.Completed, MENU_ICON_SIZE),
-        label: 'Completed',
+        label: t('status.completed'),
         onclick: () => updateStatus(StateStatus.Completed),
       },
       {
         status: StateStatus.PartiallyCompleted,
         icon: getStateIcon(StateStatus.PartiallyCompleted, MENU_ICON_SIZE),
-        label: 'Partially completed',
+        label: t('status.partiallyCompleted'),
         onclick: () => updateStatus(StateStatus.PartiallyCompleted),
       },
       {
         status: StateStatus.Delayed,
         icon: getStateIcon(StateStatus.Delayed, MENU_ICON_SIZE),
-        label: 'Delayed',
+        label: t('status.delayed'),
         onclick: () => updateStatus(StateStatus.Delayed),
       },
       {
         status: StateStatus.Failed,
         icon: getStateIcon(StateStatus.Failed, MENU_ICON_SIZE),
-        label: 'Failed',
+        label: t('status.failed'),
         onclick: () => updateStatus(StateStatus.Failed),
       },
     ],
-    [updateStatus],
+    [t, updateStatus],
   );
 
   return (
@@ -148,7 +151,7 @@ export const StateCell = ({ date, state, taskId, isLoading }: Props) => {
           </div>
         </TableCell>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" aria-label="Task state">
+      <DropdownMenuContent align="start" aria-label={t('status.menuLabel')}>
         <DropdownMenuRadioGroup value={state ? String(state.status) : ''}>
           {statusItems.map((item) => (
             <DropdownMenuRadioItem
@@ -175,7 +178,7 @@ export const StateCell = ({ date, state, taskId, isLoading }: Props) => {
               <div className="flex h-5 w-5 shrink-0 items-center justify-center">
                 <LuTrash2 size={16} strokeWidth={1.5} aria-hidden="true" />
               </div>
-              Delete
+              {t('status.delete')}
             </DropdownMenuItem>
           </>
         )}

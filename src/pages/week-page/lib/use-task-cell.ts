@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { addWeeks } from 'date-fns';
+import { useTranslation } from 'react-i18next';
 
 import { Task, TasksDal, TaskWithStates } from '@/entities/tasks';
 import {
@@ -14,6 +15,7 @@ import { notify } from '@/shared/ui/toaster/notify';
 
 export const useTaskCell = () => {
   const queryClient = useQueryClient();
+  const { t } = useTranslation();
   const user = useUser();
   const { year, week } = useWeeksParams();
   const queryKey = ['getTasks', user?.id, year, week];
@@ -49,7 +51,7 @@ export const useTaskCell = () => {
         updateOldData(updatedTask);
       },
       onError: () => {
-        notify.error("Couldn't rename task. The previous title was restored");
+        notify.error(t('week.renameFailed'));
       },
     });
 
@@ -80,7 +82,7 @@ export const useTaskCell = () => {
         ],
       });
 
-      notify.success(`Task copied to week ${copiedTask.week}`);
+      notify.success(t('week.copied', { week: copiedTask.week }));
     },
   });
 

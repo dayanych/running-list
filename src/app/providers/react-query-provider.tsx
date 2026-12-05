@@ -6,6 +6,7 @@ import {
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { useState } from 'react';
 
+import { i18n } from '@/shared/i18n';
 import { notify } from '@/shared/ui/toaster/notify';
 
 const FIVE_MINUTES = 5 * 60 * 1000;
@@ -39,7 +40,7 @@ export const ReactQueryProvider = ({
           onError: (error, _variables, _context, mutation) => {
             if (mutation.options.onError) return;
 
-            notify.error(`${error.message}. Try again later`);
+            notify.error(i18n.t('errors.tryLater', { message: error.message }));
           },
         }),
       }),

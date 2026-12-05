@@ -1,5 +1,6 @@
 import { Component, ErrorInfo, ReactNode } from 'react';
 
+import { i18n } from '@/shared/i18n';
 import { Button, StatusScreen, statusScreenActionClassName } from '@/shared/ui';
 
 type ErrorBoundaryProps = {
@@ -37,22 +38,22 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
         <StatusScreen
           role="alert"
           marker="broken"
-          title="Something went wrong"
-          description="The page hit an unexpected error. Reload it to try again"
+          title={i18n.t('errorBoundary.title')}
+          description={i18n.t('errorBoundary.description')}
           actions={
             <>
               <Button
                 className={statusScreenActionClassName}
                 onClick={this.handleReload}
               >
-                Reload page
+                {i18n.t('errorBoundary.reload')}
               </Button>
               <Button
                 asChild
                 variant="outline"
                 className={statusScreenActionClassName}
               >
-                <a href="/">Open this week</a>
+                <a href="/">{i18n.t('common.openThisWeek')}</a>
               </Button>
             </>
           }

@@ -1,4 +1,5 @@
 import { CSSProperties } from 'react';
+import { useTranslation } from 'react-i18next';
 
 interface Slice {
   left: number;
@@ -11,7 +12,6 @@ interface SliceProps {
 
 const SCREENSHOT = {
   src: '/images/running-list-table.png',
-  alt: 'Running List week view with seven tasks and their daily marks',
   width: 2848,
   height: 1124,
 };
@@ -50,10 +50,10 @@ const ScreenshotSlice = ({ slice }: SliceProps) => (
 );
 
 /** Joins the task names and the daily marks into a table that fits a phone */
-const CompactScreenshot = () => (
+const CompactScreenshot = ({ alt }: { alt: string }) => (
   <div
     role="img"
-    aria-label={SCREENSHOT.alt}
+    aria-label={alt}
     className="mt-8 grid lg:hidden"
     style={{
       aspectRatio: `${TASKS_SLICE.width + MARKS_SLICE.width} / ${COMPACT_HEIGHT}`,
@@ -66,17 +66,22 @@ const CompactScreenshot = () => (
 );
 
 /** Shows the product screenshot in the layout that suits the screen width */
-export const WeekScreenshot = () => (
-  <>
-    <CompactScreenshot />
-    {/* The offsets cancel the padding baked into the screenshot, so its
+export const WeekScreenshot = () => {
+  const { t } = useTranslation();
+  const alt = t('auth.screenshotAlt');
+
+  return (
+    <>
+      <CompactScreenshot alt={alt} />
+      {/* The offsets cancel the padding baked into the screenshot, so its
         content lines up with the text above */}
-    <img
-      src={SCREENSHOT.src}
-      alt={SCREENSHOT.alt}
-      width={SCREENSHOT.width}
-      height={SCREENSHOT.height}
-      className="mt-12 hidden w-full -translate-x-[2.84%] -translate-y-[7.3%] lg:block"
-    />
-  </>
-);
+      <img
+        src={SCREENSHOT.src}
+        alt={alt}
+        width={SCREENSHOT.width}
+        height={SCREENSHOT.height}
+        className="mt-12 hidden w-full -translate-x-[2.84%] -translate-y-[7.3%] lg:block"
+      />
+    </>
+  );
+};

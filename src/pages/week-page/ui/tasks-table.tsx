@@ -6,6 +6,7 @@ import {
 import { flexRender } from '@tanstack/react-table';
 import { memo, useEffect, useMemo, useState } from 'react';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { LuLoaderCircle, LuRotateCw } from 'react-icons/lu';
 
 import { State } from '@/entities/states/model/types/state.type';
@@ -23,7 +24,7 @@ import {
   TableRow,
 } from '@/shared/ui';
 
-import { getEmptyStateMessage, useTaskReorder, useTasksTable } from '../lib';
+import { getEmptyStateMessageKey, useTaskReorder, useTasksTable } from '../lib';
 import type { WeekTransitionDirection } from '../lib/use-week-page';
 import { SortableTaskRow } from './sortable-task-row';
 
@@ -73,8 +74,9 @@ const TasksTable = ({
   );
   const isSortingDisabled = orderedTasks.length < 2;
   const weekStartTimestamp = startWeekDate.getTime();
-  const emptyStateMessage = useMemo(
-    () => getEmptyStateMessage(),
+  const { t } = useTranslation();
+  const emptyStateMessageKey = useMemo(
+    () => getEmptyStateMessageKey(),
     [weekStartTimestamp],
   );
   const [showLoadingOverlay, setShowLoadingOverlay] = useState(
@@ -164,9 +166,9 @@ const TasksTable = ({
                     role="alert"
                     className="flex max-w-md flex-col items-start gap-2 pt-20 text-left"
                   >
-                    <EmptyTitle>Couldn&apos;t load this week</EmptyTitle>
+                    <EmptyTitle>{t('week.loadError')}</EmptyTitle>
                     <EmptyDescription>
-                      Check your connection and try again
+                      {t('week.checkConnection')}
                     </EmptyDescription>
                     {onRetry && (
                       <Button
@@ -187,7 +189,7 @@ const TasksTable = ({
                             aria-hidden="true"
                           />
                         )}
-                        {retrying ? 'Retrying' : 'Try again'}
+                        {retrying ? t('week.retrying') : t('common.tryAgain')}
                       </Button>
                     )}
                   </div>
@@ -208,8 +210,10 @@ const TasksTable = ({
               <TableRow className="border-rule hover:bg-transparent">
                 <TableCell className="h-64 align-top">
                   <div className="flex max-w-md flex-col items-start gap-2 pt-20 text-left">
-                    <EmptyTitle>Nothing here yet</EmptyTitle>
-                    <EmptyDescription>{emptyStateMessage}</EmptyDescription>
+                    <EmptyTitle>{t('week.emptyTitle')}</EmptyTitle>
+                    <EmptyDescription>
+                      {t(emptyStateMessageKey)}
+                    </EmptyDescription>
                   </div>
                 </TableCell>
                 {table

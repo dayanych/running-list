@@ -7,6 +7,7 @@ import { dateConfig } from '@/shared/config/date.config';
 import { DayNameCell } from '../ui/day-name-cell';
 import { StateCell } from '../ui/state-cell';
 import { TaskCell } from '../ui/task-cell';
+import { TaskCountLabel } from '../ui/task-count-label';
 
 const returnStateCell = (
   value: { date: Date; state: State },
@@ -44,11 +45,7 @@ export const getTasksColumns = (
     accessorKey: 'taskList',
     header: () => (
       <div className="flex items-center gap-4">
-        {taskCount > 0 && (
-          <span className="type-meta text-ink-muted">
-            {taskCount} {taskCount === 1 ? 'task' : 'tasks'}
-          </span>
-        )}
+        {taskCount > 0 && <TaskCountLabel count={taskCount} />}
       </div>
     ),
     enableSorting: false,

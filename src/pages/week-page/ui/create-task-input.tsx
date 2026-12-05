@@ -1,4 +1,5 @@
 import { forwardRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { LuPlus } from 'react-icons/lu';
 
 import { settingsConfig } from '@/shared/config/settings.config';
@@ -29,6 +30,7 @@ export const CreateTaskInput = forwardRef<HTMLInputElement, Props>(
       handleLimitTooltipOpenChange,
     } = useCreateTaskInput(isTaskLimitReached);
 
+    const { t } = useTranslation();
     const isDisabled = isLoading || isTaskLimitReached;
 
     return (
@@ -53,7 +55,7 @@ export const CreateTaskInput = forwardRef<HTMLInputElement, Props>(
               <Input
                 ref={ref}
                 name="taskTitle"
-                placeholder="Add new task..."
+                placeholder={t('week.addTaskPlaceholder')}
                 value={taskTitle}
                 onChange={handleTaskTitleChange}
                 disabled={isDisabled}
@@ -72,7 +74,7 @@ export const CreateTaskInput = forwardRef<HTMLInputElement, Props>(
           </div>
         </TooltipTrigger>
         <TooltipContent align="start">
-          You can create up to {settingsConfig.maxTasksPerWeek} tasks per week
+          {t('week.limit', { count: settingsConfig.maxTasksPerWeek })}
         </TooltipContent>
       </Tooltip>
     );

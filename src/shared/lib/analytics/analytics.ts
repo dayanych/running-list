@@ -33,6 +33,7 @@ const DIRECT_SOURCE = 'direct';
 let isEnabled = false;
 let pendingHandoff: AuthHandoff | null = null;
 let landingSource: string | null = null;
+let currentLocale: string | null = null;
 
 /**
  * Returns the PostHog instance while analytics runs on this page
@@ -118,9 +119,24 @@ export const identifyAccount = ({
   posthog.identify(id);
 };
 
+/**
+ * Attaches the interface language to every following event
+ *
+ * @param locale - Current interface language
+ */
+export const setAnalyticsLocale = (locale: string): void => {
+  currentLocale = locale;
+  getPostHog()?.register({ locale });
+};
+
 /** Forgets the signed-in account after a sign-out or account deletion */
 export const resetAnalytics = (): void => {
-  getPostHog()?.reset();
+  const posthog = getPostHog();
+  if (!posthog) return;
+
+  posthog.reset();
+  // reset() also drops registered properties, so the language is set again
+  if (currentLocale) posthog.register({ locale: currentLocale });
 };
 
 /**

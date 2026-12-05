@@ -2,7 +2,7 @@ import { appConfig, routesPaths } from '@/shared/config';
 
 import { LegalPageLayout } from './legal-page-layout';
 
-const UPDATED_AT = 'December 3, 2026';
+const UPDATED_AT = 'December 5, 2026';
 
 const contact = appConfig.supportEmail ? (
   <a href={`mailto:${appConfig.supportEmail}`}>{appConfig.supportEmail}</a>
@@ -45,7 +45,8 @@ const sections = [
             request information such as IP address, browser details, and
             timestamps for security, reliability, troubleshooting, and the
             product analytics described below. Your browser stores the session
-            information needed to keep you signed in.
+            information needed to keep you signed in and the interface language
+            you choose.
           </li>
         </ul>
       </>
@@ -93,8 +94,9 @@ const sections = [
             source of your visit when the link you followed named one, and these
             actions: signing in, creating an account, adding a task, copying a
             task to the next week, and setting a daily mark. Each record also
-            includes your browser, operating system, device type, screen size,
-            and an approximate location derived from your IP address.
+            includes the interface language, your browser, operating system,
+            device type, screen size, and an approximate location derived from
+            your IP address.
           </li>
           <li>
             <strong className="font-semibold text-foreground">

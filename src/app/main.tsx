@@ -5,7 +5,8 @@ import ReactDOM from 'react-dom/client';
 
 import { UnavailablePage } from '@/pages/unavailable';
 import { appConfig } from '@/shared/config/app.config';
-import { initAnalytics } from '@/shared/lib/analytics';
+import { getCurrentLocale, i18n } from '@/shared/i18n';
+import { initAnalytics, setAnalyticsLocale } from '@/shared/lib/analytics';
 import { Loader } from '@/shared/ui/laoder';
 
 const Application = lazy(() =>
@@ -15,9 +16,11 @@ const Application = lazy(() =>
 );
 
 if (appConfig.isDisabled) {
-  document.title = 'Temporarily unavailable | Running List';
+  document.title = i18n.t('unavailable.metaTitle');
 } else {
   initAnalytics();
+  setAnalyticsLocale(getCurrentLocale());
+  i18n.on('languageChanged', () => setAnalyticsLocale(getCurrentLocale()));
 }
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
@@ -25,7 +28,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     {appConfig.isDisabled ? (
       <UnavailablePage />
     ) : (
-      <Suspense fallback={<Loader fullScreen label="Loading Running List" />}>
+      <Suspense fallback={<Loader fullScreen label={i18n.t('loading.app')} />}>
         <Application />
       </Suspense>
     )}
