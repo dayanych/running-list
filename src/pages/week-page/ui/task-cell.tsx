@@ -17,6 +17,7 @@ import {
 
 import { useSortableRow } from '../lib/sortable-row-context';
 import { useTaskCell } from '../lib/use-task-cell';
+import { WEEK_ROW_FULL_CELL_CLASS_NAME } from './week-row-classes';
 
 interface Props {
   task: Task;
@@ -111,8 +112,16 @@ export const TaskCell = ({ task, deleteTask, isDeletingTask }: Props) => {
   };
 
   return (
-    <TableCell className={cn(isTaskActionInProgress && 'cursor-not-allowed')}>
-      <div className="h-state group relative flex min-w-0 items-center">
+    <TableCell
+      className={cn(
+        // Zero max width lets the column shrink, so a long title is cut short
+        // instead of pushing the days off the screen
+        'sm:w-full sm:max-w-0',
+        WEEK_ROW_FULL_CELL_CLASS_NAME,
+        isTaskActionInProgress && 'cursor-not-allowed',
+      )}
+    >
+      <div className="group relative flex min-h-[var(--state-block-height)] min-w-0 items-center">
         <div
           aria-hidden={isRenaming}
           className={cn(
@@ -148,7 +157,7 @@ export const TaskCell = ({ task, deleteTask, isDeletingTask }: Props) => {
           >
             <span
               className={cn(
-                'type-task min-w-0 truncate transition-colors duration-200',
+                'type-task min-w-0 transition-colors duration-200 max-sm:line-clamp-2 max-sm:break-words sm:truncate',
                 isUpdatingTaskTitle && 'task-title-saving',
               )}
               aria-busy={isUpdatingTaskTitle}
@@ -157,7 +166,7 @@ export const TaskCell = ({ task, deleteTask, isDeletingTask }: Props) => {
             </span>
             <span
               aria-hidden="true"
-              className="min-w-8 flex-1 border-t border-dashed border-rule-faint opacity-70 transition-[border-color,opacity] duration-200 ease-out group-hover:border-rule group-hover:opacity-100 motion-reduce:transition-none"
+              className="min-w-8 flex-1 border-t border-dashed border-rule-faint opacity-70 transition-[border-color,opacity] duration-200 ease-out group-hover:border-rule group-hover:opacity-100 motion-reduce:transition-none max-sm:hidden"
             />
           </div>
           <DropdownMenu>
@@ -167,7 +176,7 @@ export const TaskCell = ({ task, deleteTask, isDeletingTask }: Props) => {
                 variant="ghost"
                 size="icon"
                 disabled={isTaskActionInProgress}
-                className="pointer-events-none h-7 w-7 shrink-0 rounded-none text-ink-faint opacity-0 transition-[color,opacity] duration-200 ease-out hover:bg-transparent hover:text-ink-secondary focus-visible:pointer-events-auto focus-visible:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 data-[state=open]:pointer-events-auto data-[state=open]:opacity-100 motion-reduce:transition-none"
+                className="pointer-events-none h-7 w-7 shrink-0 rounded-none text-ink-faint opacity-0 transition-[color,opacity] duration-200 ease-out hover:bg-transparent hover:text-ink-secondary focus-visible:pointer-events-auto focus-visible:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 data-[state=open]:pointer-events-auto data-[state=open]:opacity-100 motion-reduce:transition-none [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:-mr-3 [@media(hover:none)]:h-10 [@media(hover:none)]:w-10 [@media(hover:none)]:text-ink-muted [@media(hover:none)]:opacity-100"
                 aria-label={t('task.actions', { title: task.title })}
               >
                 <LuEllipsis

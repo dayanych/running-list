@@ -34,7 +34,7 @@ export const WeekTitle = ({
   };
 
   return (
-    <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+    <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
         <p className="type-meta mb-2 text-ink-muted">
           <span
@@ -49,7 +49,7 @@ export const WeekTitle = ({
             initialDate={startWeekDate}
             formatTitle={formatTitle}
             onChange={onChange}
-            className="type-week block max-w-full"
+            className="type-week block max-w-full text-balance"
             contentKey={weekStartTimestamp}
             contentClassName={transitionClassName}
           />

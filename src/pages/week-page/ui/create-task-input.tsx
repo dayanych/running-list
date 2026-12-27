@@ -44,7 +44,7 @@ export const CreateTaskInput = forwardRef<HTMLInputElement, Props>(
             reached, keeping the explanation reachable from the keyboard */}
         <TooltipTrigger asChild>
           <div
-            className="max-w-[400px]"
+            className="sm:max-w-[400px]"
             tabIndex={isTaskLimitReached ? 0 : undefined}
           >
             <form
@@ -59,7 +59,7 @@ export const CreateTaskInput = forwardRef<HTMLInputElement, Props>(
                 value={taskTitle}
                 onChange={handleTaskTitleChange}
                 disabled={isDisabled}
-                className="h-12 rounded-none pr-12 transition-colors duration-200 hover:border-primary focus:border-primary disabled:hover:border-input"
+                className="h-12 rounded-none pr-12 transition-colors duration-200 hover:border-primary focus:border-primary disabled:hover:border-input max-sm:text-base"
               />
               <Button
                 type="submit"

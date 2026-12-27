@@ -6,6 +6,7 @@ import { cn } from '@/shared/lib';
 import { TableRow } from '@/shared/ui';
 
 import { SortableRowContext } from '../lib/sortable-row-context';
+import { WEEK_ROW_CLASS_NAME } from './week-row-classes';
 
 interface Props {
   taskId: string;
@@ -62,10 +63,16 @@ export const SortableTaskRow = ({ taskId, disabled, children }: Props) => {
         style={{ transform: CSS.Translate.toString(transform), transition }}
         className={cn(
           'group/row border-b-0',
+          WEEK_ROW_CLASS_NAME,
+          'max-sm:border-b max-sm:border-rule-faint max-sm:pb-2 max-sm:pt-1',
           isDragging &&
             // Hairlines are inset shadows on the cells, so they travel with the
             // row; collapsed table borders would stay behind on the grid
-            'relative z-10 hover:bg-transparent [&>td]:bg-background [&>td]:shadow-[inset_0_1px_0_var(--border),inset_0_-1px_0_var(--border)]',
+            'relative z-10 hover:bg-transparent [&>td]:bg-background sm:[&>td]:shadow-[inset_0_1px_0_var(--border),inset_0_-1px_0_var(--border)]',
+          // The stacked phone row draws the same hairlines around itself, since
+          // cell shadows would also cut between the title and its days
+          isDragging &&
+            'max-sm:border-transparent max-sm:bg-background max-sm:shadow-[0_-1px_0_var(--border),0_1px_0_var(--border)]',
         )}
       >
         {children}

@@ -143,6 +143,12 @@
     --state-block-height: 40px;
   }
 
+  @media (max-width: 639px) {
+    :root {
+      --type-week: 700 1.5rem/2rem var(--font-sans);
+    }
+  }
+
   .dark {
     --background: #020617;
     --foreground: #f8fafc;
@@ -554,6 +560,13 @@ input {
 
 .h-state {
   height: var(--state-block-height);
+}
+
+/* On phones the seven days share the full row width under the task title */
+@media (max-width: 639px) {
+  .w-state {
+    width: 100%;
+  }
 }
 
 .border-state {
