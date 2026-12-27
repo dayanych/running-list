@@ -140,7 +140,9 @@ const TasksTable = ({
           // from being clipped; it matches the page container padding
           // On phones the week fits the screen, so nothing scrolls inside the
           // table and the weekday header can stick to the page
-          containerClassName="-ml-8 w-[calc(100%+2rem)] pl-8 max-sm:overflow-visible"
+          // The spare edges leave room for the drag handle on the left and for
+          // the focus ring of the last day and the last row
+          containerClassName="-mb-1 -ml-8 w-[calc(100%+2.25rem)] pb-1 pl-8 pr-1 max-sm:overflow-visible"
           className="max-sm:block"
         >
           {/* The negative offset scrolls the task count away and keeps the days */}

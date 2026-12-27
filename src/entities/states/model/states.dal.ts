@@ -46,6 +46,19 @@ export class StatesDal {
     return converterStateDtoToState(stateDto);
   }
 
+  /**
+   * Saves the marks of a deleted task again under their old ids
+   *
+   * @param states - Marks as they were before the deletion
+   */
+  public static async restoreStates(states: State[]): Promise<void> {
+    if (states.length === 0) return;
+
+    await StatesService.upsertStates(
+      states.map((state) => converterStateToStateDto(state)),
+    );
+  }
+
   public static async updateState(state: State): Promise<State> {
     const stateDto = converterStateToStateDto(state);
     const updatedState = await StatesService.updateState(stateDto);

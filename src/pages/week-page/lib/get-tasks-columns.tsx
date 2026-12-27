@@ -2,6 +2,7 @@
 import { ColumnDef } from '@tanstack/react-table';
 
 import { State } from '@/entities/states/model/types/state.type';
+import { Task } from '@/entities/tasks/model/types/task.type';
 import { dateConfig } from '@/shared/config/date.config';
 
 import { DayNameCell } from '../ui/day-name-cell';
@@ -11,7 +12,7 @@ import { TaskCountLabel } from '../ui/task-count-label';
 
 const returnStateCell = (
   value: { date: Date; state: State },
-  taskId: string,
+  { id: taskId, title: taskTitle }: Task,
   isTaskDeleting: (taskId: string) => boolean,
 ) => {
   return (
@@ -20,6 +21,7 @@ const returnStateCell = (
       state={value.state}
       date={value.date}
       taskId={taskId}
+      taskTitle={taskTitle}
       isLoading={isTaskDeleting(taskId)}
     />
   );
@@ -65,7 +67,7 @@ export const getTasksColumns = (
       enableSorting: false,
       header: () => <DayNameCell day={day.day} date={day.date} />,
       cell: ({ row, getValue }: any) =>
-        returnStateCell(getValue(), row.original.taskId, isTaskDeleting),
+        returnStateCell(getValue(), row.original.taskList, isTaskDeleting),
     })),
   ];
 };

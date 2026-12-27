@@ -46,6 +46,15 @@ export class TasksDal {
     return converterTaskDtoToTask(task);
   }
 
+  /**
+   * Saves a deleted task again under its old id and position
+   *
+   * @param task - Task as it was before the deletion
+   */
+  public static async restoreTask(task: Task): Promise<void> {
+    await TasksService.upsertTask(convertedTaskToTaskDto(task));
+  }
+
   public static async updateTask(task: Task): Promise<Task> {
     const taskDto = convertedTaskToTaskDto(task);
 

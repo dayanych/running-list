@@ -137,7 +137,7 @@ export const TaskCell = ({ task, deleteTask, isDeletingTask }: Props) => {
               {...dragHandle.listeners}
               aria-label={t('task.reorderHandle', { title: task.title })}
               className={cn(
-                'absolute -left-7 top-1/2 flex h-8 w-6 -translate-y-1/2 cursor-grab touch-manipulation items-center justify-center text-ink-faint opacity-0 outline-none transition-[color,opacity] duration-200 ease-out hover:text-ink-secondary focus-visible:text-ink-secondary focus-visible:opacity-100 focus-visible:ring-1 focus-visible:ring-ring group-hover/row:opacity-100 motion-reduce:transition-none',
+                'absolute -left-7 top-1/2 flex h-7 w-5 -translate-y-1/2 cursor-grab touch-manipulation items-center justify-center text-ink-faint opacity-0 outline-none transition-[color,opacity] duration-200 ease-out after:absolute after:inset-y-0 after:left-full after:w-2 hover:text-ink-secondary focus-visible:text-ink-secondary focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring group-hover/row:opacity-100 motion-reduce:transition-none',
                 dragHandle.isDragging && 'text-ink-secondary opacity-100',
               )}
             >
@@ -176,7 +176,7 @@ export const TaskCell = ({ task, deleteTask, isDeletingTask }: Props) => {
                 variant="ghost"
                 size="icon"
                 disabled={isTaskActionInProgress}
-                className="pointer-events-none h-7 w-7 shrink-0 rounded-none text-ink-faint opacity-0 transition-[color,opacity] duration-200 ease-out hover:bg-transparent hover:text-ink-secondary focus-visible:pointer-events-auto focus-visible:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 data-[state=open]:pointer-events-auto data-[state=open]:opacity-100 motion-reduce:transition-none [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:-mr-3 [@media(hover:none)]:h-10 [@media(hover:none)]:w-10 [@media(hover:none)]:text-ink-muted [@media(hover:none)]:opacity-100"
+                className="pointer-events-none h-7 w-7 shrink-0 rounded-none text-ink-faint opacity-0 transition-[color,opacity] duration-200 ease-out hover:bg-transparent hover:text-ink-secondary focus-visible:pointer-events-auto focus-visible:opacity-100 focus-visible:ring-offset-0 group-hover:pointer-events-auto group-hover:opacity-100 data-[state=open]:pointer-events-auto data-[state=open]:opacity-100 motion-reduce:transition-none [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:-mr-3 [@media(hover:none)]:h-10 [@media(hover:none)]:w-10 [@media(hover:none)]:text-ink-muted [@media(hover:none)]:opacity-100"
                 aria-label={t('task.actions', { title: task.title })}
               >
                 <LuEllipsis

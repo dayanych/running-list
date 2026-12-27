@@ -35,6 +35,17 @@ export class TasksService {
     return data;
   }
 
+  /**
+   * Inserts a task under a known id, or overwrites the row that has it
+   *
+   * @param taskDto - Complete task row
+   */
+  public static async upsertTask(taskDto: TaskDto): Promise<void> {
+    const { error } = await supabase.from('tasks').upsert(taskDto);
+
+    if (error) throw error;
+  }
+
   public static async updateTask(taskDto: TaskDto): Promise<TaskDto> {
     const { id, ...updates } = taskDto;
     const { data, error } = await supabase

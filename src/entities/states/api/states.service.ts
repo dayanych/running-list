@@ -42,6 +42,17 @@ export class StatesService {
     return data;
   }
 
+  /**
+   * Inserts states under known ids, or overwrites the rows that have them
+   *
+   * @param statesDto - Complete state rows
+   */
+  public static async upsertStates(statesDto: StateDto[]): Promise<void> {
+    const { error } = await supabase.from('states').upsert(statesDto);
+
+    if (error) throw error;
+  }
+
   public static async updateState(stateDto: StateDto): Promise<StateDto> {
     const { id, ...updates } = stateDto;
     const { data, error } = await supabase

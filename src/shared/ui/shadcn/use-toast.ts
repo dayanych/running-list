@@ -7,9 +7,16 @@ const TOAST_LIMIT = 3;
 /** Grace period between closing a toast and dropping it from the store */
 const TOAST_REMOVE_DELAY = 400;
 
+/** Button of a toast. Pressing it also closes the toast */
+interface ToastActionOptions {
+  label: string;
+  onClick: () => void;
+}
+
 type ToasterToast = ToastProps & {
   id: string;
   description: React.ReactNode;
+  action?: ToastActionOptions;
 };
 
 type Action =
@@ -149,4 +156,4 @@ const useToast = () => {
   return { ...state, dismiss: dismissToast };
 };
 
-export { toast, type ToasterToast, useToast };
+export { toast, type ToastActionOptions, type ToasterToast, useToast };

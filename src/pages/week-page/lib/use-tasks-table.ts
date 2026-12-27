@@ -1,31 +1,13 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { getCoreRowModel, useReactTable } from '@tanstack/react-table';
-import { useCallback, useMemo, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useMemo } from 'react';
 
 import { State } from '@/entities/states/model/types/state.type';
-import { TasksDal } from '@/entities/tasks';
-import { useUser } from '@/shared/lib/hooks/use-user';
-import { useWeeksParams } from '@/shared/lib/hooks/use-weeks-params';
-import { notify } from '@/shared/ui/toaster/notify';
 
 import { TaskWithStates } from '../ui/tasks-table';
 import { getTasksColumns } from './get-tasks-columns';
+import { useDeleteTask } from './use-delete-task';
 
 const daysMap = ['su', 'mo', 'tu', 'we', 'th', 'fr', 'sa'];
-
-const MAX_TITLE_LENGTH = 32;
-
-/**
- * Clips a task title so that a long one cannot stretch a notification
- *
- * @param title - Task title as the user typed it
- * @returns The title, cut short with an ellipsis when it runs past the limit
- */
-const shortenTitle = (title: string) =>
-  title.length > MAX_TITLE_LENGTH
-    ? `${title.slice(0, MAX_TITLE_LENGTH).trimEnd()}…`
-    : title;
 
 const dayStatus: {
   [key: string]: { date: Date | null; state: State | null };
@@ -61,52 +43,7 @@ const dayStatus: {
 };
 
 export const useTasksTable = (tasks: TaskWithStates[], startWeekDate: Date) => {
-  const queryClient = useQueryClient();
-  const { t } = useTranslation();
-  const user = useUser();
-  const { year, week } = useWeeksParams();
-  const [deletingTaskId, setDeletingTaskId] = useState<string | null>(null);
-
-  const queryKey = ['getTasks', user?.id, year, week];
-
-  const removeTaskFromOldData = (taskId: string) => {
-    queryClient.setQueryData(
-      queryKey,
-      (oldData: TaskWithStates[] | undefined) => {
-        if (!oldData) return oldData;
-
-        return oldData.filter((task) => task.id !== taskId);
-      },
-    );
-  };
-
-  const { mutate: deleteTask, isPending: isDeletingTask } = useMutation({
-    mutationFn: async (taskId: string) => {
-      if (!user) throw new Error('User is not loaded');
-
-      const deletedTitle = tasks.find((task) => task.id === taskId)?.title;
-
-      setDeletingTaskId(taskId);
-      await TasksDal.deleteTask(taskId, user.id);
-      return deletedTitle;
-    },
-    onSuccess: (deletedTitle, taskId) => {
-      removeTaskFromOldData(taskId);
-      notify.success(
-        deletedTitle
-          ? t('week.taskDeletedNamed', { title: shortenTitle(deletedTitle) })
-          : t('week.taskDeleted'),
-      );
-    },
-    onSettled: () => {
-      setDeletingTaskId(null);
-    },
-  });
-
-  const isTaskDeleting = useCallback(
-    (taskId: string) => isDeletingTask && deletingTaskId === taskId,
-    [deletingTaskId, isDeletingTask],
-  );
+  const { deleteTask, isTaskDeleting } = useDeleteTask(tasks);
 
   const columns = useMemo(
     () =>

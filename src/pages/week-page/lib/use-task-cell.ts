@@ -2,7 +2,13 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { addWeeks } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 
-import { Task, TasksDal, TaskWithStates } from '@/entities/tasks';
+import {
+  getCopyBlockReason,
+  Task,
+  TasksDal,
+  TaskWithStates,
+} from '@/entities/tasks';
+import { settingsConfig } from '@/shared/config/settings.config';
 import {
   getAppWeek,
   getAppWeekYear,
@@ -62,15 +68,46 @@ export const useTaskCell = () => {
         1,
       );
 
-      return TasksDal.createTask({
+      const week = getAppWeek(nextWeekDate);
+      const year = getAppWeekYear(nextWeekDate);
+      // Read from the server, since next week may not be loaded yet or may
+      // have changed on another device
+      const nextWeekTasks = await TasksDal.getTasksByUserIdYearWeek(
+        task.userId,
+        year,
+        week,
+      );
+      const blockReason = getCopyBlockReason(
+        nextWeekTasks,
+        task.title,
+        settingsConfig.maxTasksPerWeek,
+      );
+
+      if (blockReason) return { blockReason, week };
+
+      const copiedTask = await TasksDal.createTask({
         title: task.title,
         userId: task.userId,
         color: task.color,
-        week: getAppWeek(nextWeekDate),
-        year: getAppWeekYear(nextWeekDate),
+        week,
+        year,
       });
+
+      return { copiedTask };
     },
-    onSuccess: async (copiedTask) => {
+    onSuccess: async ({ blockReason, week: blockedWeek, copiedTask }) => {
+      if (blockReason) {
+        notify.info(
+          blockReason === 'duplicate'
+            ? t('week.copyDuplicate', { week: blockedWeek })
+            : t('week.copyLimit', {
+                week: blockedWeek,
+                count: settingsConfig.maxTasksPerWeek,
+              }),
+        );
+        return;
+      }
+
       trackEvent('task_copied');
 
       await queryClient.invalidateQueries({

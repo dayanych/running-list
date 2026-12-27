@@ -121,10 +121,28 @@ const ToastClose = React.forwardRef<
 });
 ToastClose.displayName = ToastPrimitives.Close.displayName;
 
+const ToastAction = React.forwardRef<
+  React.ElementRef<typeof ToastPrimitives.Action>,
+  React.ComponentPropsWithoutRef<typeof ToastPrimitives.Action> & {
+    className?: string;
+  }
+>(({ className, ...props }, ref) => (
+  <ToastPrimitives.Action
+    ref={ref}
+    className={cn(
+      'type-key h-10 shrink-0 self-center rounded-none border border-input px-3 text-ink-secondary transition-colors hover:border-primary hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+      className,
+    )}
+    {...props}
+  />
+));
+ToastAction.displayName = ToastPrimitives.Action.displayName;
+
 type ToastProps = React.ComponentPropsWithoutRef<typeof Toast>;
 
 export {
   Toast,
+  ToastAction,
   ToastClose,
   ToastDescription,
   type ToastProps,

@@ -19,7 +19,8 @@
     "default": "Notice",
     "success": "Done",
     "error": "Error",
-    "close": "Close"
+    "close": "Close",
+    "undo": "Undo"
   },
   "errors": {
     "tryLater": "{{message}}. Try again later",
@@ -101,8 +102,12 @@
     },
     "taskDeleted": "Task deleted",
     "taskDeletedNamed": "Deleted \"{{title}}\"",
+    "restoreFailed": "Couldn't restore the task",
     "renameFailed": "Couldn't rename task. The previous title was restored",
     "copied": "Task copied to week {{week}}",
+    "copyDuplicate": "Week {{week}} already has this task",
+    "copyLimit_one": "Week {{week}} already has {{count}} task. Remove one there to copy this",
+    "copyLimit_other": "Week {{week}} already has {{count}} tasks. Remove one there to copy this",
     "reorderFailed": "Couldn't save the new order"
   },
   "task": {
@@ -120,7 +125,9 @@
     "partiallyCompleted": "Partially completed",
     "delayed": "Delayed",
     "failed": "Failed",
-    "delete": "Delete"
+    "delete": "Delete",
+    "none": "No mark",
+    "cell": "{{title}}, {{day}}: {{status}}"
   },
   "weekdays": {
     "su": "su",
@@ -240,7 +247,7 @@
       "step3": "Use the right arrow above the table to see the next week",
       "figureAlt": "The task menu with Copy to next week highlighted between Rename and Delete task",
       "figureCaption": "Choose Copy to next week in the task menu",
-      "copyNote": "The copy starts with no daily marks. Your original task and its marks stay in the week you copied from. Copying is a separate action from choosing Delayed in a day cell",
+      "copyNote": "The copy starts with no daily marks. Your original task and its marks stay in the week you copied from. Copying is a separate action from choosing Delayed in a day cell. If next week is full or already has a task with this name, nothing is copied",
       "pickerLead": "To jump to any other week, click or tap the week title above the table to open the calendar. Select any day in the week you want to view",
       "pickerAlt": "A hand cursor on the week title above the open calendar",
       "pickerCaption": "The shaded row shows the selected week"
@@ -266,7 +273,7 @@
       "reorderQuestion": "How do I change the order of tasks?",
       "reorderAnswer": "Drag a task up or down by its name or by the handle that appears on its left. On a phone, press and hold the name first, then drag. The task's daily marks move with it",
       "removeQuestion": "How do I remove a mark or a task?",
-      "removeAnswer": "To clear one day, open that cell and choose Delete. To remove the entire task and its marks, open the three-dot menu beside the task name and choose Delete task",
+      "removeAnswer": "To clear one day, open that cell and choose Delete. To remove the entire task and its marks, open the three-dot menu beside the task name and choose Delete task. To bring it back with its marks, choose Undo in the message that appears",
       "limitQuestion": "Why can't I add another task?",
       "limitAnswer": "When your week has {{max}} or more tasks, the add-task field is disabled. Habit rows count too. To add something else, remove a task you no longer need or choose another week"
     },

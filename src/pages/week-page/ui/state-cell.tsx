@@ -1,9 +1,11 @@
+import { format } from 'date-fns';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LuTrash2 } from 'react-icons/lu';
 
 import { StateStatus } from '@/entities/states/model/constants/state-status';
 import { State } from '@/entities/states/model/types/state.type';
+import { useDateLocale } from '@/shared/i18n';
 import { cn } from '@/shared/lib';
 import {
   DropdownMenu,
@@ -22,6 +24,7 @@ interface Props {
   date: Date;
   state: State | null;
   taskId: string;
+  taskTitle: string;
   isLoading?: boolean;
 }
 
@@ -46,7 +49,13 @@ const getStateIcon = (status: StateStatus, size: number) => (
   />
 );
 
-export const StateCell = ({ date, state, taskId, isLoading }: Props) => {
+export const StateCell = ({
+  date,
+  state,
+  taskId,
+  taskTitle,
+  isLoading,
+}: Props) => {
   const status = state?.status ?? null;
   const [displayedStatus, setDisplayedStatus] = useState(status);
 
@@ -78,6 +87,8 @@ export const StateCell = ({ date, state, taskId, isLoading }: Props) => {
   const isDisabled = isLoading || isStateMutationPending;
 
   const { t } = useTranslation();
+  const locale = useDateLocale();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const statusItems = useMemo(
     () => [
@@ -115,42 +126,53 @@ export const StateCell = ({ date, state, taskId, isLoading }: Props) => {
     [t, updateStatus],
   );
 
+  const statusLabel =
+    statusItems.find((item) => item.status === status)?.label ??
+    t('status.none');
+  const cellLabel = t('status.cell', {
+    title: taskTitle,
+    day: format(date, 'EEEE, d MMMM', { locale }),
+    status: statusLabel,
+  });
+
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        asChild
-        disabled={isDisabled}
-        className={cn(isDisabled && 'cursor-not-allowed')}
-      >
-        <TableCell
+    <DropdownMenu
+      open={isMenuOpen}
+      onOpenChange={(isOpen) => setIsMenuOpen(isOpen && !isDisabled)}
+    >
+      <TableCell className={cn('h-state w-state', state && 'bg-background')}>
+        {/* While a mark is saving the button stays focusable, so the keyboard
+            does not lose its place in the week */}
+        <DropdownMenuTrigger
+          type="button"
+          aria-label={cellLabel}
+          aria-disabled={isDisabled}
           className={cn(
-            'h-state w-state group relative cursor-pointer data-[state=open]:bg-accent',
-            state && 'bg-background',
+            'h-state group relative flex w-full items-center justify-center focus-visible:z-10 data-[state=open]:bg-accent',
+            isDisabled ? 'cursor-not-allowed' : 'cursor-pointer',
           )}
         >
-          <div className="flex h-full w-full items-center justify-center">
-            {/* TODO: Update loading state */}
-            {displayedStatus !== null ? (
+          {/* TODO: Update loading state */}
+          {displayedStatus !== null ? (
+            <span
+              key={displayedStatus}
+              className={cn(
+                'flex items-center justify-center',
+                isIconExiting ? 'state-icon-exit' : 'state-icon-enter',
+              )}
+            >
+              {getStateIcon(displayedStatus, 39)}
+            </span>
+          ) : (
+            <span className="state-dot-enter flex items-center justify-center">
               <span
-                key={displayedStatus}
-                className={cn(
-                  'flex items-center justify-center',
-                  isIconExiting ? 'state-icon-exit' : 'state-icon-enter',
-                )}
-              >
-                {getStateIcon(displayedStatus, 39)}
-              </span>
-            ) : (
-              <span className="state-dot-enter flex items-center justify-center">
-                <span
-                  aria-hidden="true"
-                  className="h-[3px] w-[3px] rounded-full bg-anchor opacity-[0.35] transition-[opacity,transform] duration-200 ease-out group-hover:scale-110 group-hover:opacity-70 motion-reduce:transform-none motion-reduce:transition-none"
-                />
-              </span>
-            )}
-          </div>
-        </TableCell>
-      </DropdownMenuTrigger>
+                aria-hidden="true"
+                className="h-[3px] w-[3px] rounded-full bg-anchor opacity-[0.35] transition-[opacity,transform] duration-200 ease-out group-hover:scale-110 group-hover:opacity-70 motion-reduce:transform-none motion-reduce:transition-none"
+              />
+            </span>
+          )}
+        </DropdownMenuTrigger>
+      </TableCell>
       <DropdownMenuContent align="start" aria-label={t('status.menuLabel')}>
         <DropdownMenuRadioGroup value={state ? String(state.status) : ''}>
           {statusItems.map((item) => (
